@@ -4,6 +4,8 @@ Para cada vaga, dê uma nota de 0 a 100 em `minhas_notas.csv`: **o quanto ela co
 (o que ela pede e você já sabe, e o quanto é da área que você quer). Não é a chance de ser chamado.
 Pense em faixas: 80+ eu me candidataria já; 50-79 talvez; abaixo de 50 não combina.
 
+# Rodada 1
+
 ---
 
 ## 1. Estágio em TI
@@ -841,3 +843,669 @@ Seguro de vidaVale-alimentaçãoVale-transporte
 Atendimento de chamados (help desk).Instalação e configuração de computadores, impressoras e programas.Manutenção preventiva e corretiva de hardware e software.Apoio na escrita e correção de códigos simples.Realização de testes em novas funcionalidades.Identificação e correção de pequenos erros (bugs).Monitoramento de servidores e redes locais.Organização de cabos e inventário de equipamentos.Auxílio na gestão de acessos e permissões de usuários.Coleta e organização de planilhas e bases de dados.Criação de relatórios simples de desempenho ou rotina.Pagamento: R$564,65 - R$1.000,00 por mês
 
 Local do trabalho: Presencial
+
+# Rodada 2
+
+---
+
+## 24. Estágio Em Ciências De Dados
+
+**Empresa:** Brasforte Engenharia · **Local:** Aparecida de Goiânia
+
+Área: Engenharias/Programação com ênfase em Inteligência Artificial
+
+Graduando em: Engenharia (Elétrica, Software, Computação e afins); Inteligência Artificial; Ciência de Dados; Ciência da Computação e afinsAuxiliar na análise de projetos de pesquisa, desenvolvimento e inovação (PD&I);Auxiliar na escrita de projetos PD&I;Auxiliar na busca de editais de pesquisa de inovação;Auxiliar em projetos de pesquisa que envolvem desenvolvimento de softwares para áreas de atuação do Instituto Anexo;Auxiliar em projetos de Inteligência Artificial;Auxiliar na elaboração de relatóriosAuxiliar na elaboração de manuais e apresentaçõesAuxiliar em elaboração de orçamentosCaracterísticas desejáveisConhecimento em Machine Learning;Programação em linguagem Python;Programação em outras linguagens (diferencial);Proficiência em Pacote Office (Powerpoint, World e Excel)Capacidade de lidar com problemas complexos fora da área predominante do conhecimentoCapacidade de trabalhar com equipe multidisciplinarTipo de vaga: Estágio / Trainee
+Duração do contrato: 6 meses
+Pagamento: R$*****,00 por mês
+**Benefícios**:
+
+Vale-transporteHorário de trabalho:
+
+De segunda à sexta-feira
+
+---
+
+## 25. Estágio Em Dados
+
+**Empresa:** Clinica Vitta Ltda · **Local:** Goiânia
+
+**RESPONSABILIDADES E ATRIBUIÇÕES**
+
+Apoio na organização e análise de dados;Suporte à equipe na análise de informações para tomada de decisão;Apoio no uso e manutenção de relatórios no Power BI;Auxílio na automatização de processos simples;Conferência e organização de relatórios;Apoio na organização de reuniões;Suporte no acompanhamento de projetos.
+**Descrição**:
+Ensino Superior Cursando em Ciência de Dados; Análise e Desenvolvimento de Sistemas; Sistemas de Informação; Engenharia de Produção; Administração e afins.
+
+Bolsa: R$900,00Período matutino ou vespertino (Hibrído)Ifood Benefícios;Vale TransporteAuxílio Saúde;Café da manhã;Universidade Corporativa;
+
+---
+
+## 26. Estágio de Dados (Comunicação)
+
+**Empresa:** Radix · **Local:** remoto
+
+A primeira coisa que você precisa saber é que aqui você não vai cair na rotina. A Radix desenvolve soluções para empresas de diferentes setores e indústrias. Cada projeto tem suas tecnologias, soluções e prazos e você terá oportunidade de atuar e experimentar diferentes desafios. Além da nossa atuação pelo Brasil, com escritório no Rio de janeiro, São Paulo e Belo Horizonte, temos também filiais nos Estados Unidos, fazendo com que a Radix se consolide cada vez mais como uma empresa global.
+
+
+ 
+
+
+Quer fazer parte dessa história e transformar ideias e sonhos em realidade?
+
+
+ 
+
+
+
+Como Estagiário(a) de Dados, você vai: 
+
+
+
+
+
+
+Extrair, organizar e analisar dados de performance de comunicações em diferentes canais. 
+
+
+
+
+
+
+
+
+Criar e atualizar dashboards para acompanhar métricas, identificar tendências e apoiar a tomada de decisões. 
+
+
+
+
+
+
+
+
+Apoiar a interpretação dos resultados das comunicações e a identificação de oportunidades de melhoria. 
+
+
+
+
+
+
+
+
+Contribuir para a segmentação de audiências com base em dados, visando aumentar o alcance e a efetividade das comunicações. 
+
+
+
+
+
+
+
+
+Apoiar a definição e o acompanhamento de indicadores de desempenho. 
+
+
+
+
+
+
+Para essa vaga, você deve ter: 
+
+
+
+
+
+
+Estar cursando Ciência de Dados, Ciência da Computação, Estatística, Engenharia, Sistemas de Informação ou áreas correlatas. 
+
+
+
+
+
+
+
+
+Conhecimentos básicos de análise e visualização de dados. 
+
+
+
+
+
+
+
+
+Conhecimentos em Excel ou ferramentas similares. 
+
+
+
+
+
+
+
+
+Inglês intermediário, especialmente para leitura e comunicação no ambiente de trabalho. 
+
+
+
+
+
+
+
+
+Perfil analítico, organizado, curioso e atenção aos detalhes. 
+
+
+
+
+
+
+É um diferencial se você tiver: 
+
+
+
+
+
+
+Conhecimentos em Power BI ou outras ferramentas de criação de dashboards. 
+
+
+
+
+
+
+
+
+Conhecimentos em SQL, Python ou outra linguagem de programação voltada à análise de dados. 
+
+
+
+
+
+
+
+
+Interesse por comunicação corporativa, transformação digital e tomada de decisão baseada em dados. 
+
+
+
+
+
+ 
+
+
+Benefícios: 
+
+
+
+Assistência Médica Nacional (para o titular e dependentes, com quarto privativo)
+Assistência odontológica nacional (para o titular e dependentes)
+Vale refeição / alimentação flexível
+Auxílio Home office
+Day off (no mês do aniversário)
+Wellhub (antigo Gympass)
+Parceria de apoio em saúde mental com a Wellz
+Clube de Vantagens com descontos em diversos parceiros
+Convênio com instituições de ensino e cursos de idioma
+Desenvolvimento Profissional (Universidade Corporativa)
+Parceria com empresa de coworkings no Brasil
+Programa de Qualidade de Vida e Bem-Estar Médico consultor
+
+ 
+
+
+A Radix está sempre no topo das Melhores Empresas para se trabalhar porque:
+
+
+
+Temos profissionais comprometidos, dedicados, curiosos e inovadores.
+O espírito de equipe é a nossa maior força. Trabalhamos de forma cooperativa e sabemos que estamos juntos, remando na mesma direção.
+Temos um ambiente diverso, que valoriza equidade e inclusão.
+Nossa jornada de trabalho é flexível e em quase todos os projetos é possível trabalhar de qualquer lugar do Brasil.
+Valorizamos o bem-estar e o cuidado com as nossas pessoas, com programas de apoio à saúde mental, psiquiatra e médico consultor disponíveis.
+
+Curtiu?
+
+
+ 
+
+
+#VemPraRadix
+
+
+Código da Vaga: 6b8e
+
+---
+
+## 27. Estágio em Ciência de Dados & IA Generativa (Data Science & GenAI Intern) - Remoto
+
+**Empresa:** AMORIM GLOBAL LTDA · **Local:** remoto
+
+Sua Missão: Ensine Nossas IAs a Pensar
+
+
+E se seus modelos pudessem decidir o próximo passo em um complexo caso de direito internacional? Na AMORIM Global, não queremos apenas usar IAs, queremos ensiná-las a pensar. Buscamos um(a) estagiário(a) com alma de cientista para ser o cérebro por trás do nosso exército de IAs.
+
+
+Sua missão será mergulhar em nossos dados e descobrir padrões, treinar modelos e criar a lógica de decisão que permitirá a automação inteligente de processos jurídicos e de negócios. Você irá explorar o potencial da IA Generativa, utilizando técnicas como RAG (Retrieval-Augmented Generation) e fine-tuning para construir sistemas que não apenas executam tarefas, mas que analisam, classificam e recomendam com um nível de precisão sobre-humano.
+
+
+Por que este não é um estágio comum?
+
+
+•Playground de Dados Reais: Esqueça datasets sintéticos. Você trabalhará com dados reais e complexos do mundo jurídico e de negócios internacionais, enfrentando desafios de NLP (Processamento de Linguagem Natural) e análise preditiva de alto impacto.
+
+
+•Fronteira da IA Generativa: Vá além do uso básico de LLMs. Você irá implementar LangChain, construir agentes autônomos, trabalhar com embeddings e explorar o fine-tuning de modelos para tarefas especializadas.
+
+
+•Do Modelo à Produção: Você acompanhará o ciclo de vida completo de um projeto de Data Science, desde a exploração dos dados e treinamento do modelo até a sua implementação e monitoramento em um ambiente de produção.
+
+
+•Mentoria e Inovação: Tenha liberdade para pesquisar e testar novas abordagens e modelos, com mentoria direta para transformar suas hipóteses em soluções de IA que geram valor real para o negócio.
+
+
+Os Desafios que Esperam por Você:
+
+
+•Desenvolver modelos de classificação para triar e categorizar automaticamente novos casos jurídicos com base em sua descrição textual.
+
+
+•Construir um sistema de busca semântica (usando RAG) para nossa base de conhecimento jurídico, permitindo que nossos advogados façam perguntas em linguagem natural e obtenham respostas precisas e contextualizadas.
+
+
+•Criar modelos preditivos para estimar a probabilidade de sucesso ou o tempo de resolução de diferentes tipos de processos.
+
+
+•Implementar sistemas de recomendação que sugiram os serviços mais adequados para cada cliente com base em seu perfil e necessidades.
+
+
+•Analisar dados do nosso CRM (Bitrix24) para descobrir insights sobre a performance da equipe, satisfação do cliente e oportunidades de otimização.
+
+
+Seu Kit de Ferramentas (O que buscamos):
+
+
+•Paixão por Dados: Cursando Ciência de Dados, Estatística, Engenharia de Computação, Matemática ou áreas afins. Você é movido(a) pela curiosidade e adora encontrar histórias nos dados.
+
+
+•Fluência em Python para Dados: Você se sente em casa usando Pandas, NumPy e Scikit-learn para manipular dados e treinar modelos.
+
+
+•Fundamentos de Machine Learning: Conhece os principais conceitos de modelos supervisionados e não-supervisionados e sabe como avaliar sua performance.
+
+
+•Mentalidade Científica: Você é metódico(a), analítico(a) e sabe como formular uma hipótese, testá-la com dados e comunicar os resultados de forma clara.
+
+
+•Diferenciais (não obrigatórios): Familiaridade com SQL, ferramentas de visualização (Matplotlib/Plotly), e interesse em IA Generativa (LangChain, LlamaIndex).
+
+
+Nossos Diferenciais (Além do Código):
+
+
+Na AMORIM, você não será apenas um "analista de dados". Você será um cientista de decisões, trabalhando na vanguarda da aplicação de IA no mundo real. Junte-se a nós e ajude a construir a próxima geração de soluções jurídicas inteligentes.
+
+
+Pronto para ensinar máquinas a pensar? Aplique agora e seja o cérebro da nossa revolução IA.
+
+---
+
+## 28. Estágio em Engenharia de Dados
+
+**Empresa:** Accenture · **Local:** remoto
+
+A pessoa desenvolverá pipelines e workflows reutilizáveis para ingestão, transformação, qualidade e consumo de dados, utilizando ETL, arquitetura cloud e automação. A vaga é remota e vinculada a Santiago, com destaque para migrações de Data Warehouses legados e atuação autônoma em ambientes de produção. Sobre a vaga: A função integra um time global e colaborativo dedicado a migrações de dados. A pessoa atuará com autonomia, participará de discussões e contribuirá para solucionar desafios do trabalho, desenvolvendo-se como referência no tema. Atividades: Desenvolver workflows reutilizáveis para ingestão, garantia de qualidade, transformação e otimização de dados; Projetar e construir pipelines de dados escaláveis usando ferramentas e processos ETL; Implementar soluções de dados em ambientes de produção, garantindo confiabilidade e eficiência; Executar migrações de Data Warehouses legados aplicando princípios de arquitetura cloud; Automatizar fluxos de dados para facilitar sua disponibilidade e consumo; Projetar e implementar processos voltados à governança de dados; Definir e orientar regras de qualidade de dados e políticas de conformidade. Benefícios: Desenvolvimento de carreira; Jornadas flexíveis; Mais de 50 mil treinamentos e cursos presenciais e online; Acesso a bibliotecas, livros e podcasts; Programa de idiomas; Certificações gratuitas por meio de parceiros; Academia de IA generativa com programas exclusivos; Experiência global de onboarding; Bônus e gratificações. Diferenciais: Conhecimentos avançados em Engenharia de Dados; Experiência avançada com pipelines de dados; Conhecimentos avançados em processamento de dados; Conhecimentos intermediários em arquitetura cloud; Experiência e proficiência intermediária em automação de workflows. Requisitos: Conhecimentos avançados e experiência em migrações de dados; Conhecimentos avançados em acesso a dados; Experiência com processos de migração, transformação e integração de dados; Pelo menos 1 ano de experiência em tecnologias ou funções relacionadas; Formação universitária em área relacionada. Sobre a empresa: A empresa global de serviços profissionais ajuda organizações e governos a construir estruturas digitais, otimizar operações e acelerar resultados. Atua em mais de 120 países, combinando competências em cloud, dados, IA, consultoria e operações.
+
+---
+
+## 29. Estagiario de Anotação de Dados - Remoto
+
+**Empresa:** NerdIn Vagas de TI · **Local:** remoto
+
+Estagiario de Anotação de Dados - RemotoOrientação do Nerdin
+
+Segurança no processo seletivo
+
+O Nerdin não cobra taxas, cursos ou qualquer pagamento para você participar desta vaga.
+
+Se alguém solicitar pagamento relacionado à entrevista, contratação ou continuidade do processo, não pague e considere a situação suspeita.
+
+Auxiliar no cadastramento de produtos de clientes em bancos de dados, identificar produtos e fazer marcações em sistemas. Assegurar a qualidade das informações, participar de treinamentos e reuniões.
+
+Recolocação profissional
+
+Preparação entrevistas
+
+Conteúdo nerd
+
+Cursos Engenharia
+
+Vagas semelhantes para vocêSelecionadas com base na tecnologia, modalidade, nível e localização desta oportunidade.
+
+Prepare-se para aumentar suas chances nesta oportunidadePratique com testes técnicos e treinamentos alinhados ao perfil desta vaga.
+
+Cursos recomendados para Estagiario de Anotação de Dados - RemotoSelecionamos conteúdos alinhados às competências pedidas nesta oportunidade para você aumentar suas chances no processo seletivo.
+
+---
+
+## 30. ESTÁGIO EM SUPORTE E DESENVOLVIMENTO DE BI - REMOTO
+
+**Empresa:** SL91 SALVADOR PARALELA - CONCEITO EM VENDAS LTDA · **Local:** remoto
+
+ESTÁGIO EM SUPORTE E DESENVOLVIMENTO DE BI - PRESENCIAL 
+
+
+
+Atividades: • Apoiar na manutenção e suporte de dashboards e relatórios em ferramentas como Power BI. • Auxiliar na extração, transformação e carga (ETL) de dados utilizando SQL, Python ou ferramentas como Power Query e Alteryx. • Monitorar a integridade e qualidade dos dados, identificando inconsistências e propondo correções. • Dar suporte aos usuários na utilização dos dashboards e análise de dados. • Participar do desenvolvimento e otimização de consultas SQL e scripts para automação de relatórios. • Apoiar na documentação de processos, boas práticas e manuais de uso para os usuários. • Colaborar com equipes de DEV, negócios e analytics para melhorar a governança dos dados. Requisitos: • Estar cursando graduação em Ciência da Computação, Engenharia, Sistemas de Informação, Estatística, Administração ou áreas correlatas. • Conhecimento básico em SQL e manipulação de dados. • Familiaridade com ferramentas de BI. • Noções de lógica de programação e análise de dados. • Boa capacidade analítica e resolução de problemas. • Interesse em aprendizado contínuo e boa comunicação para interação com usuários e equipes técnicas. Diferenciais: • Experiência acadêmica ou pessoal com Python para análise de dados. • Experiência com Excel avançado e Power BI.
+
+---
+
+## 31. VAGA | ESTÁGIO EM TI — DADOS, AUTOMAÇÃO E INTELIGÊNCIA ARTIFICIAL
+
+**Empresa:** Marcelo Consultoria · **Local:** remoto
+
+O que você vai fazer
+
+⦁	Manter e melhorar rotinas automáticas de coleta de dados na web.
+
+⦁	Organizar, limpar e cruzar dados em banco de dados (PostgreSQL / Supabase).
+
+⦁	Acompanhar as execuções agendadas, identificar falhas e corrigir o que parou.
+
+⦁	Apoiar a criação e o ajuste de agentes de inteligência artificial que analisam textos e imagens.
+
+⦁	Manter as integrações de envio automático pelo WhatsApp.
+
+⦁	Criar e publicar páginas web simples a partir dos dados da operação.
+
+⦁	Tratar imagens e arquivos de forma automatizada.
+
+⦁	Documentar scripts, processos e acessos.
+
+Requisitos
+
+⦁	Estar cursando ensino superior ou técnico em Ciência da Computação, Sistemas de Informação, Engenharia, Análise e Desenvolvimento de Sistemas ou áreas correlatas.
+
+⦁	Conhecimento de Python.
+
+⦁	Noções de SQL e banco de dados.
+
+⦁	Possuir computador próprio e internet estável.
+
+⦁	Raciocínio lógico e facilidade para investigar e resolver problemas.
+
+⦁	Organização e cuidado com a qualidade dos dados.
+
+⦁	Autonomia, responsabilidade e facilidade para aprender novas ferramentas.
+
+Diferenciais
+
+⦁	Experiência com web scraping (Requests, BeautifulSoup, Playwright ou similares).
+
+⦁	Experiência com APIs de inteligência artificial (OpenAI, Anthropic, Gemini) e engenharia de prompts.
+
+⦁	Uso de agentes de IA para programar (Claude Code, Cursor, Codex).
+
+⦁	Noções de geoprocessamento e dados geográficos.
+
+⦁	Conhecimento de HTML/CSS, JavaScript e hospedagem (Cloudflare, Vercel).
+
+⦁	Familiaridade com Git, terminal e Linux/macOS.
+
+Perfil que buscamos
+
+Buscamos uma pessoa inteligente, curiosa, autodidata, proativa e com mentalidade de dono, que tenha ambição, iniciativa e vontade de crescer profissional e financeiramente.
+
+Alguém que goste de transformar dados soltos em informação útil, que encontre o erro antes que ele chegue ao cliente e que automatize tudo o que é repetitivo, com responsabilidade, organização e capacidade de trabalhar com autonomia.
+
+Valorizamos mais atitude, raciocínio rápido e capacidade de execução do que experiência extensa.
+
+Oferecemos
+
+⦁	Bolsa-estágio: R$ 900,00 mensais.
+
+⦁	Jornada de 6 horas diárias.
+
+⦁	Possibilidade de atuação 100% remota, híbrida ou presencial.
+
+⦁	Auxílio-transporte para atividades presenciais.
+
+⦁	Bonificação por resultados e desempenho.
+
+⦁	Contato prático com inteligência artificial, automação e dados em produção.
+
+⦁	Oportunidade de aprendizado e crescimento profissional.
+
+Como se candidatar
+
+Envie seu currículo e uma breve apresentação informando:
+
+1.	Sua experiência com Python, dados e automação (cursos, projetos, GitHub).
+
+2.	Quais ferramentas de inteligência artificial já usou e para quê.
+
+3.	Se possui computador próprio e internet estável.
+
+4.	Sua disponibilidade e preferência por trabalho remoto, híbrido ou presencial.
+
+Buscamos pessoas com iniciativa, vontade de aprender, curiosidade técnica e capacidade de entregar resultados.
+
+Pagamento: R$900,00 por mês
+
+Local do trabalho: Remoto
+
+---
+
+## 32. ESTÁGIO EM TI - DADOS
+
+**Empresa:** TrabalhaES.com.br · **Local:** remoto
+
+Estamos em busca de um profissional para reforçar nosso time!No Confidencial (Apenas para Cadastrados), cada ideia é bem-vinda, e valorizamos pessoas proativas, criativas e protagonistas, movidas pela centralidade no cliente, excelência, transparência e diversidade.Se você gosta de trabalhar em um ambiente colaborativo, diverso e inovador, venha contribuir com nossa equipe e fazer a diferença!Faça parte de uma empresa sólida, humana e que transforma projetos de vida em realidade!Responsabilidades e atribuiçõesAnálise de Dados (People Analytics): Apoiar a extração, tratamento e análise de dados de RH para gerar insights estratégicos sobre o ciclo de vida do colaborador;Construção de Dashboards: Auxiliar no desenvolvimento e manutenção de painéis interativos (Power BI, Super Set ou similares) para acompanhamento de indicadores de desempenho, clima, atração e retenção;Integração de Sistemas: Apoiar na construção de diversos indicadores utilizando dados do Delta Lake que contêm fontes de dados oriundas de diferentes plataformas utilizadas por Gente e Gestão (sistemas de recrutamento, folha de pagamento e avaliação de desempenho);Inovação Contínua: Pesquisar e propor novas tecnologias e abordagens para otimizar a gestão da jornada do colaborador por meio dos dados e das visualizações, alinhando-se aos nossos eixos estratégicos de Diversidade e Inclusão, Saúde e Bem-estar e Learning Experience;Suporte Técnico-Estratégico: Auxiliar a equipe de Gente e Gestão na utilização de ferramentas tecnológicas e na interpretação de dados para tomada de decisão.Requisitos e qualificaçõesEstar cursando graduação em Ciência da Computação, Engenharia de Software, Sistemas de Informação, Análise e Desenvolvimento de Sistemas, Ciência de Dados ou áreas correlatas;Conhecimento básico/intermediário em SQL, Excel avançado e ferramentas de visualização de dados (Power BI, Superset, etc.) e funções como DAX, Power Query (M)/Power BI Services – Workspaces / Dataflows / Datasets;Conhecimento em storytelling de dados, Design e documentação;Boa base em lógica de programação e familiaridade com linguagens como Python (para scripts de análise de dados);Perfil analítico, proativo, com forte capacidade de resolução de problemas, excelente comunicação para traduzir tecniquês para a área de negócios e vontade de aprender sobre o universo de Recursos Humanos.Diferenciais:Conhecimento prévio ou interesse genuíno em processos de Recursos Humanos (People Analytics, Recrutamento, Avaliação de Desempenho);Experiência em projetos acadêmicos ou pessoais envolvendo análise de Dados e visualizações em Power Bi e conhecimento sobre fontes de dados como Delta Lake.Informações adicionais🏡 Auxílio Home Office: Um valor extra mensal para te ajudar com os custos do trabalho remoto;🦷 Plano Odontológico: Sorria sem preocupação! Plano completo para cuidar da sua saúde bucal;💳 Vale Alimentação/Refeição (Cartão Caju): Concedido por dia trabalhado e aceitação ampla. Você escolhe como usar: nas compras ou nas refeições do dia a dia.Etapas do processoEtapa 1: Cadastro1CadastroEtapa 2: Mapeamento Comportamental2Mapeamento ComportamentalEtapa 3: Fit Cultural3Fit CulturalEtapa 4: Entrevista com RH4Entrevista com RHEtapa 5: Entrevista com Gestor5Entrevista com GestorEtapa 6: Carta Proposta6Carta PropostaEtapa 7: Contratação7ContrataçãoTransformamos sonhos em realidade com pessoas inovadoras! Olá, somos o Confidencial (Apenas para Cadastrados)! Uma empresa que há mais de 40 anos desenvolve soluções para transformar os sonhos dos nossos clientes e colaboradores em experiências incríveis. Somos uma empresa brasiliense com especialistas focados em três unidades de negócio: turismo, consórcio e seguros. Estamos presentes em 7 estados e contamos com mais de 1.000 colaboradores espalhados pelo Brasil.Valorizamos pessoas criativas, colaborativas e protagonistas, que carregam em seu propósito a vontade de construir o novo. Proporcionamos oportunidades de desenvolvimento e conhecimento para realização de sonhos de quem quer fazer acontecer todos os dias.Você se identifica? Vem realizar sonhos com a gente! #VemProTimeBancorbrás
+
+---
+
+## 33. VAGA | ESTÁGIO EM TI — DADOS, AUTOMAÇÃO E INTELIGÊNCIA ARTIFICIAL
+
+**Empresa:** Empresa Confidencial · **Local:** remoto
+
+Estágio em TI para manter automações de coleta e processamento de dados, apoiar agentes de IA e desenvolver integrações e páginas web simples.
+
+---
+
+## 34. Estágio em BI e Ciência de Dados
+
+**Empresa:** WAE TECNOLOGIA LTDA · **Local:** remoto
+
+Cursos aceitos:Graduação em Ciência de Dados, Engenharia da Computação, Sistemas de Informação, Estatística, Matemática, Administraçãoou áreas correlatas.
+
+Requisitos Gerais:-Estar matriculado em curso superior relacionado à área de atuação;
+
+- Disponibilidade para estágio (30 horas semanais);
+
+- Boa comunicação escrita, verbal e raciocinio lógico;
+
+- Proatividade, vontade de aprender e se desenvolver;
+
+- Facilidade para trabalhar em equipe (ambiente colaborativo);
+
+- Organização, responsabilidade e atenção aos detalhes.
+
+Requisitos Técnicos:- Conhecimento intermediário em Excel/Google Sheets;
+
+-Noções básicas de análise de dados e indicadores (KPIs);
+
+-Familiaridade com PowerBI ou ferramentas similares de visualização dados.
+
+Diferenciais:- Conhecimento em SQLe modelagem de dados;
+
+- Experiência (acadêmica ou pessoal) com Python
+
+- Noções de ETL ou integração de dados;
+
+- Participação em projetos ou iniciações científicas envolvendo análise de dados ou BI;
+
+- Interesse por indicadores de desempenho educacional e transformação digital no setor educacional.
+
+Atividades:-Apoiarna criação e atualização de dashboards e relatórios no Power BI;
+
+- Realizar tratamento, limpeza e análise exploratória de dados;
+
+- Apoiar a equipe na coleta e organização de dados de diferentes sistemas;
+
+- Acompanhar indicadores de desempenho educacional e operacional;
+
+-Contribuir com insights e sugestões para melhoria de processos e resultados.
+
+BenefíciosDay off AniversárioTreinamentosEfetivação
+
+---
+
+## 35. ESTÁGIO INTELIGÊNCIA ARTIFICIAL
+
+**Empresa:** Volga · **Local:** Aparecida de Goiânia
+
+Horário:
+De segunda á sexta
+
+
+Contratação:
+Estágio
+Nível:
+Estágio
+Descrição e Responsabilidades
+
+Ajudar a construir a plataforma que conduz os processos da empresa
+Automatizar tarefas repetitivas do dia a dia das áreas
+Extrair informações de documentos técnicos e outras fontes
+Transformar dados em informações prontas para decisão
+Testar e medir se as respostas da inteligência artificial estão corretas
+Documentar o que for desenvolvido e apresentar resultados ao time
+
+Requisitos
+Cursando Inteligência Artificial, Ciência da Computação, Engenharia de Software, Engenharia de Computação, Sistemas de Informação ou áreas correlatas A partir do 4º período, com no mínimo um ano até a formatura
+Programação em Python e consultas em banco de dados relacional
+
+
+Experiência prática — em projetos pessoais, acadêmicos ou profissionais — com pelo menos duas destas frentes:
+
+
+Uso de modelos de linguagem em aplicações, e não apenas como usuário de chat
+
+
+Automação e robôs para captura de dados em sites, sistemas ou arquivos
+
+
+Extração e estruturação de informação a partir de documentos
+
+
+Tratamento e organização de dados
+
+
+Inglês para leitura de documentação técnica
+
+
+Disponibilidade para estágio presencial em Aparecida de Goiânia
+
+
+Benefícios:
+Ajuda de custo, Assistência médica, Assistência odontológica, Auxílio academia, Auxílio farmácia, Benefícios internos, Bônus por resultado, Comissões, Refeição no local, Seguro de Vida, Totalpass, Transporte
+
+---
+
+## 36. Praktikant:in als LLM /RAG & Machine Learning Engineer (m/w/d)
+
+**Empresa:** U-Glow · **Local:** remoto
+
+This is a fully remote job, the offer is available from: Anywhere
+
+ Du willst in einem jungen Tech-Team arbeiten und begeisterst Dich für KI, LLM und RAG für industrielle Einsatzzwecke? Dann werde Teil unseres Machine Learning Expert Teams und hilf uns dabei, Spezialwissen über ChatBots zugänglich zu machen!
+
+
+Wir entwickeln KI-basierte Lösungen, die für Betriebspersonal, Trainings und Schulungen zum Einsatz kommt und bei einer nachhaltigen Kompetenzentwicklung unterstützt.
+
+
+Aufgaben
+
+Du entwickelst KI-Systeme bestehend aus LLM, RAG, Datenbanken, Parsern, digitalen Avataren und individuellen Python-Funktionen
+Du analysierst die Retrieval-Qualität und Usability systematisch und optimierst eigenständig
+Du setzt generative KI für Vibe Coding ein, um schnell hochwerte Software zu implementieren
+Du entwickelst eine Pipelines und Modelle in Python und stellst die Qualität über ein anspruchsvolles Testskonzept sicher
+Du unterstützt dabei, die Pipeline-Architektur zu optimieren
+Du nimmst an kurzen Team-Meetings teil und arbeitest eng mit verschiedenen Abteilungen zusammen.
+
+Qualifikation
+
+Du studierst Informatik, Data Science, Geo-Informatik oder ein verwandtes Fach.
+Du hast Erfahrung mit Python, Cursor oder VS-Code und GIT
+Du hast Interesse an LLM, RAG und digitalen Avataren
+Du arbeitest strukturiert, selbstständig und lösungsorientiert.
+Du bringst idealerweise erste GitHub-Projekte, Commits oder eigene Repositories mit.
+Du hast Lust, Verantwortung zu übernehmen und neue Technologien auszuprobieren.
+Du verfügst über sehr gute Deutsch- und Englischkenntnisse.
+
+Benefits
+
+
+Arbeiten an einem echten Zukunftsprojekt mit starkem Fokus auf Nachhaltigkeit und gesellschaftlichem Impact
+
+
+
+
+Wertvolle Portfolio-Projekte für deinen späteren Berufsweg
+
+
+
+
+Learning by Doing: die Möglichkeit, dich eigenverantwortlich auszutesten
+
+
+
+
+Raum für Experimente: eigene Ideen einbringen, Modelle testen und innovative Ansätze ausprobieren
+
+
+
+
+Ein offenes, dynamisches Arbeitsumfeld mit flachen Hierarchien
+
+
+
+
+Mitarbeit in einem jungen, engagierten und sich gegenseitig unterstützenden Tech-Team
+
+
+
+
+Flexible Arbeitszeitgestaltung für die optimale Vereinbarkeit von Studium, Arbeit und Privatleben
+
+
+
+
+100 % Homeoffice
+
+
+
+
+Du hast Interesse? Wir freuen uns auf deine Nachricht inklusive Lebenslauf und Anschreiben.
+
+
+
+
+Bitte beachte: Als junges Start-up ist dieses Praktikum unvergütet – dafür erhältst du umfassende praktische Erfahrung und die Möglichkeit, eigenverantwortlich zu arbeiten.
+
+
+
+
+Die Stelle ist verfügbar, solange sie online ist.
+
+
+
+
+Art der Stelle: Praktikum
+
+
+
+
+Vertragsdauer: 3 Monate
+
+
+
+
+This offer from "U-Glow" has been enriched by Jobgether.com and got a 0% flex score.

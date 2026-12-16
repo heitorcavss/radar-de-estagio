@@ -10,7 +10,7 @@ PERFIL = {
 }
 
 
-def criar_vaga(descricao, titulo="Estágio em Backend", linguagens=None, area="backend", cidade=None, modalidade=None):
+def criar_vaga(descricao, titulo="Estágio em IA", linguagens=None, area="ia", cidade=None, modalidade=None):
     """Vaga no formato que a calcular_nota recebe. As linguagens vêm à parte (no radar, quem as acha é o tools.py)."""
     return {
         "titulo": titulo,
@@ -84,10 +84,13 @@ def test_vaga_sem_tecnologia_reconhecida_e_marcada():
 
 # Área e tetos da nota.
 
-def test_area_de_dados_vale_menos_que_backend():
-    backend = calcular_nota(criar_vaga("Requisitos: Git.", linguagens=["Python"]), PERFIL)
+def test_dados_e_ia_valem_o_mesmo_e_mais_que_backend():
+    # Objetivo de 12/2026: dados e IA contam como uma coisa só; backend ainda conta, mas menos.
+    ia = calcular_nota(criar_vaga("Requisitos: Git.", linguagens=["Python"], area="ia"), PERFIL)
     dados = calcular_nota(criar_vaga("Requisitos: Git.", linguagens=["Python"], area="dados"), PERFIL)
-    assert dados["nota"] < backend["nota"]
+    backend = calcular_nota(criar_vaga("Requisitos: Git.", linguagens=["Python"], area="backend"), PERFIL)
+    assert dados["nota"] == ia["nota"]
+    assert backend["nota"] < dados["nota"]
 
 
 def test_vaga_de_suporte_fica_no_teto_de_fora_do_objetivo():

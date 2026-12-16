@@ -2,7 +2,7 @@
   "fonte": "curriculos/CV_Heitor_Cabral.pdf",
   "objetivo": {
     "nivel": "estágio ou júnior",
-    "areas": ["backend (Python)", "aplicações de IA"],
+    "areas": ["dados e aplicações de IA", "backend (Python)"],
     "locais": ["Goiânia-GO", "remoto"]
   },
   "formacao": {
@@ -15,7 +15,8 @@
   "habilidades": {
     "linguagens": ["Python", "Java", "C", "SQL"],
     "backend_e_dados": ["FastAPI", "Flask", "SQLAlchemy", "APIs REST", "PostgreSQL"],
-    "ia_e_agentes": ["Google ADK", "Gemini", "Claude", "n8n", "engenharia de prompts"],
+    "dados_e_ml": ["pandas", "NumPy", "machine learning", "análise exploratória de dados"],
+    "ia_e_agentes": ["Google ADK", "Gemini", "Claude", "n8n", "RAG", "ChromaDB", "engenharia de prompts"],
     "ferramentas": ["Git", "GitHub", "Docker"]
   },
   "habilidades_parciais": ["Django", "NLP", "LLMs"],
@@ -23,7 +24,12 @@
     {
       "nome": "Automação de etiquetas eletrônicas de gôndola (ESL)",
       "tecnologias": ["Python", "FastAPI", "API REST"],
-      "resumo": "Sistema para empresa cliente que sincroniza produtos, preços e estoque com etiquetas e-ink via API de terceiros; MVP validado em hardware real."
+      "resumo": "Sistema para empresa cliente que sincroniza produtos, preços e estoque com etiquetas e-ink via API de terceiros; MVP validado em hardware real. Autenticação por token com renovação automática e registro de falhas."
+    },
+    {
+      "nome": "Otimização de banco de dados em API existente (desafio técnico)",
+      "tecnologias": ["PostgreSQL", "Node.js", "Express", "Docker", "k6"],
+      "resumo": "Vazão de 1,68 para 101,73 requisições/s e latência p95 de 42 s para 440 ms, numa base com 500 mil pedidos; 11 experimentos medidos com testes de carga (índices compostos, JOIN, pool de conexões, materialized views)."
     },
     {
       "nome": "TrelloPilot",
@@ -32,13 +38,8 @@
     },
     {
       "nome": "Radar de Estágio",
-      "tecnologias": ["Python", "Google ADK", "SerpApi"],
-      "resumo": "Agente de IA que busca vagas de estágio em fontes reais e compara com o currículo."
-    },
-    {
-      "nome": "Sistema multiagente com Google ADK",
-      "tecnologias": ["Python", "Gemini"],
-      "resumo": "Agente orquestrador e subagentes de busca e geração de código (bootcamp DIO/CI&T)."
+      "tecnologias": ["Python", "Google ADK", "MCP", "SQLAlchemy", "SerpApi", "ChromaDB"],
+      "resumo": "Agente de IA que busca vagas de estágio em fontes reais, compara com o currículo (nota e lacunas) e salva os resultados em banco de dados."
     },
     {
       "nome": "Agente de IA para conteúdo no LinkedIn",
@@ -49,20 +50,17 @@
       "nome": "API de gestão acadêmica",
       "tecnologias": ["Python", "FastAPI", "SQLAlchemy"],
       "resumo": "Endpoints REST e modelagem relacional com joinedload."
-    },
-    {
-      "nome": "Biblioteca de álgebra linear em C",
-      "tecnologias": ["C"],
-      "resumo": "Operações com matrizes, determinante por cofatores e eliminação de Gauss."
     }
   ],
-  "pesquisa": "PIBIC voluntário (09/2026 em diante): app móvel para fluxo de pacientes em unidade básica de saúde, equipe de 2, Scrum adaptado.",
-  "experiencia": "Jovem Aprendiz, área administrativa, Localiza (09/2025 em diante).",
+  "pesquisa": [
+    "Pesquisador bolsista no CEIA-UFG (11/2026 em diante): projeto de IA e aprendizado de máquina para o setor de nutrição, com preparação e análise exploratória de dados, comparação de modelos, métricas e avaliação de desempenho.",
+    "PIBIC voluntário no IFG (09/2026 em diante): app móvel para fluxo de pacientes em unidade básica de saúde, com levantamento bibliográfico de 47 artigos."
+  ],
+  "experiencia": "Jovem Aprendiz, área administrativa, Localiza (09/2025 a 10/2026).",
   "cursos": [
     "Do Prompt ao Agente (DIO/CI&T, 35h)",
     "Java com Orientação a Objetos (Alura, 36h)",
     "Linguagem C (Alura, 24h)",
-    "Imersão IA com Google Gemini (Alura, 6h)",
     "Carreira Python (Alura, em andamento)"
   ],
   "idiomas": {"português": "nativo", "inglês": "intermediário"}

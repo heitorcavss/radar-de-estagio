@@ -16,10 +16,11 @@ NOTA_PARCIAL = 0.5  # habilidade "em estudo" cobre metade do requisito
 MIN_PESO_PEDIDO = 4  # a parte das tecnologias divide por max(soma dos pesos pedidos, isto): subir pesa menos vaga que pede pouca coisa
 PESOS = {"python": 3, "fastapi": 2, "llms": 2, "sql": 2}  # tecnologias do objetivo valem mais; as demais valem PESO_PADRAO
 PESO_PADRAO = 1
-SEM_REQUISITOS = 0.3  # vaga sem tecnologia reconhecida: pouca informação, parte das tecnologias fica baixa
+SEM_REQUISITOS = 0.5  # vaga sem tecnologia reconhecida: sem informação, a parte das tecnologias fica no meio (nem boa nem ruim)
 PONTOS_AREA = {"ia": 1.0, "dados": 1.0, "backend": 0.8, "cloud_devops": 0.6}  # objetivo (12/2026): dados e IA; backend ainda conta
 PONTOS_AREA_DESCONHECIDA = 0.5  # título sem área detectada (ex.: "Estágio em Desenvolvimento")
-FORA_DO_OBJETIVO = ["suporte", "help desk", "helpdesk", "atendimento", "vendas"]  # palavras do título
+# palavras do título; "redes de computadores" e não "redes", que pegaria "redes neurais"
+FORA_DO_OBJETIVO = ["suporte", "help desk", "helpdesk", "atendimento", "vendas", "infraestrutura", "redes de computadores"]
 MESES = ["janeiro", "fevereiro", "marco", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro",
          "novembro", "dezembro"]
 # "previsão de conclusão até dezembro de 2028", "finalização em até 12/2028", "formatura até 2028" (sem mês = dezembro).

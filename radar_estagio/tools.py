@@ -19,7 +19,7 @@ AREAS_POR_PALAVRA = {
     "ciberseguranca": ["ciberseguranca", "seguranca da informacao", "cybersecurity", "pentest"],
     "suporte_hardware": ["manutencao de computadores", "hardware"],
     "backend": ["backend", "back-end", "back end"],
-    "ia": ["inteligencia artificial", "machine learning", "nlp", "ia"],
+    "ia": ["inteligencia artificial", "machine learning", "nlp", "visao computacional", "computer vision", "ia"],
     "dados": ["dados", "data", "bi"],
     "cloud_devops": ["devops", "cloud", "infraestrutura"],
 }

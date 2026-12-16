@@ -16,7 +16,7 @@ from itertools import combinations
 from pathlib import Path
 
 from radar_estagio.nota import calcular_nota
-from radar_estagio.tools import carregar_perfil
+from radar_estagio.tools import _detectar_area, carregar_perfil
 
 PASTA = Path(__file__).parent
 PERTO = 15  # diferença (em pontos) que ainda conta como "perto"
@@ -65,6 +65,7 @@ def main() -> None:
     linhas = []
     for vaga in vagas:
         minha = minhas[vaga["numero"]]
+        vaga["area"] = _detectar_area(vaga["titulo"])  # recalcula: o vagas.json guarda a área da época em que foi montado
         agente = calcular_nota(vaga, perfil)["nota"]
         linhas.append({"numero": vaga["numero"], "titulo": vaga["titulo"], "minha": minha["nota"], "agente": agente,
                        "diferenca": abs(agente - minha["nota"]), "observacao": minha["observacao"]})

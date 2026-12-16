@@ -1,4 +1,5 @@
 from radar_estagio.nota import NOTA_MAX_ELIMINATORIA, NOTA_MAX_FORA_DO_OBJETIVO, avaliar_vagas, calcular_nota
+from radar_estagio.tools import _detectar_area
 
 # Perfil pequeno e falso, em vez do perfil.json: os testes não quebram quando o currículo for atualizado.
 # Tem: Python, SQL, Git (habilidades) e FastAPI (de um projeto). Em estudo: Django. Não tem: Docker, Flask.
@@ -82,6 +83,14 @@ def test_vaga_sem_tecnologia_reconhecida_e_marcada():
     assert resultado["nota"] < 100
 
 
+def test_vaga_sem_requisitos_fica_entre_a_que_cobre_tudo_e_a_que_so_tem_lacunas():
+    # Sem informação a parte das tecnologias fica no meio: não é tratada como boa nem como ruim.
+    sem_requisitos = calcular_nota(criar_vaga("Venha fazer parte do nosso time!"), PERFIL)
+    cobre_tudo = calcular_nota(criar_vaga("Requisitos: FastAPI e Git.", linguagens=["Python"]), PERFIL)
+    so_lacunas = calcular_nota(criar_vaga("Requisitos: Flask, Docker e Kubernetes."), PERFIL)
+    assert so_lacunas["nota"] < sem_requisitos["nota"] < cobre_tudo["nota"]
+
+
 # Área e tetos da nota.
 
 def test_dados_e_ia_valem_o_mesmo_e_mais_que_backend():
@@ -96,6 +105,20 @@ def test_dados_e_ia_valem_o_mesmo_e_mais_que_backend():
 def test_vaga_de_suporte_fica_no_teto_de_fora_do_objetivo():
     vaga = criar_vaga("Requisitos: FastAPI e Git.", titulo="Estágio em Suporte de TI", linguagens=["Python"], area=None)
     assert calcular_nota(vaga, PERFIL)["nota"] <= NOTA_MAX_FORA_DO_OBJETIVO
+
+
+def test_vaga_de_redes_de_computadores_fica_no_teto_de_fora_do_objetivo():
+    vaga = criar_vaga("Requisitos: FastAPI e Git.", titulo="Estágio em Redes de Computadores", linguagens=["Python"], area=None)
+    assert calcular_nota(vaga, PERFIL)["nota"] <= NOTA_MAX_FORA_DO_OBJETIVO
+
+
+def test_redes_neurais_nao_e_fora_do_objetivo():
+    vaga = criar_vaga("Requisitos: FastAPI e Git.", titulo="Estágio em Redes Neurais", linguagens=["Python"])
+    assert calcular_nota(vaga, PERFIL)["nota"] > NOTA_MAX_FORA_DO_OBJETIVO
+
+
+def test_visao_computacional_no_titulo_e_area_de_ia():
+    assert _detectar_area("Estágio em Desenvolvimento de Software - Foco em Visão Computacional") == "ia"
 
 
 def test_periodo_acima_do_atual_avisa_e_limita_a_nota():

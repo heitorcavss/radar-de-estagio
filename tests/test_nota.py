@@ -3,7 +3,7 @@ from radar_estagio.nota import NOTA_MAX_ELIMINATORIA, NOTA_MAX_FORA_DO_OBJETIVO,
 # Perfil pequeno e falso, em vez do perfil.json: os testes não quebram quando o currículo for atualizado.
 # Tem: Python, SQL, Git (habilidades) e FastAPI (de um projeto). Em estudo: Django. Não tem: Docker, Flask.
 PERFIL = {
-    "formacao": {"periodo_atual": 4},
+    "formacao": {"periodo_atual": 4, "conclusao_prevista": "2029-06"},
     "habilidades": {"linguagens": ["Python", "SQL"], "ferramentas": ["Git"]},
     "habilidades_parciais": ["Django"],
     "projetos": [{"tecnologias": ["FastAPI"]}],
@@ -114,6 +114,29 @@ def test_graduacao_concluida_avisa_e_limita_a_nota():
     resultado = calcular_nota(vaga, PERFIL)
     assert resultado["atencao"] == ["exige graduação concluída"]
     assert resultado["nota"] <= NOTA_MAX_ELIMINATORIA
+
+
+def test_formatura_exigida_antes_da_do_perfil_corta_a_vaga():
+    vaga = criar_vaga("Previsão de conclusão até dezembro de 2028. Requisitos: FastAPI e Git.", linguagens=["Python"])
+    resultado = calcular_nota(vaga, PERFIL)
+    assert resultado["atencao"] == ["exige formatura até 12/2028 (a sua é 06/2029)"]
+    assert resultado["nota"] <= NOTA_MAX_ELIMINATORIA
+
+
+def test_formatura_exigida_com_mes_em_numero():
+    vaga = criar_vaga("Finalização em até 12/2028.", linguagens=["Python"])
+    assert calcular_nota(vaga, PERFIL)["atencao"] == ["exige formatura até 12/2028 (a sua é 06/2029)"]
+
+
+def test_formatura_exigida_depois_da_do_perfil_nao_avisa():
+    vaga = criar_vaga("Previsão de conclusão até dezembro de 2029. Requisitos: FastAPI e Git.", linguagens=["Python"])
+    assert calcular_nota(vaga, PERFIL)["atencao"] == []
+
+
+def test_formatura_a_partir_de_uma_data_nao_e_corte():
+    # "a partir de" pede formar DEPOIS da data: quem forma em 2029 pode.
+    vaga = criar_vaga("Formação prevista a partir de julho de 2028. Requisitos: FastAPI e Git.", linguagens=["Python"])
+    assert calcular_nota(vaga, PERFIL)["atencao"] == []
 
 
 # Cidade e modalidade: só avisam, não mexem na nota.

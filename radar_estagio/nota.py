@@ -10,7 +10,7 @@ from .tools import _sem_acento, _tem_palavra
 
 PESO_TECNOLOGIAS = 70
 PESO_AREA = 30
-NOTA_MAX_ELIMINATORIA = 60
+NOTA_MAX_ELIMINATORIA = 0  # exigência que o usuário não cumpre: não pode se candidatar, então a vaga é cortada
 NOTA_MAX_FORA_DO_OBJETIVO = 50
 NOTA_PARCIAL = 0.5  # habilidade "em estudo" cobre metade do requisito
 MIN_PESO_PEDIDO = 4  # a parte das tecnologias divide por max(soma dos pesos pedidos, isto): subir pesa menos vaga que pede pouca coisa
@@ -20,6 +20,12 @@ SEM_REQUISITOS = 0.3  # vaga sem tecnologia reconhecida: pouca informação, par
 PONTOS_AREA = {"backend": 1.0, "ia": 1.0, "dados": 0.6, "cloud_devops": 0.6}
 PONTOS_AREA_DESCONHECIDA = 0.5  # título sem área detectada (ex.: "Estágio em Desenvolvimento")
 FORA_DO_OBJETIVO = ["suporte", "help desk", "helpdesk", "atendimento", "vendas"]  # palavras do título
+MESES = ["janeiro", "fevereiro", "marco", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro",
+         "novembro", "dezembro"]
+# "previsão de conclusão até dezembro de 2028", "finalização em até 12/2028", "formatura até 2028" (sem mês = dezembro).
+# Só "até": "formação prevista a partir de julho de 2028" é o contrário (formar DEPOIS) e não entra.
+CONCLUSAO_ATE = re.compile(r"(?:conclusao|finalizacao|formatura|formacao)[^.\n]{0,30}?\bate\s+"
+                           rf"(?:(?P<mes>{'|'.join(MESES)})\s+(?:de\s+)?|(?P<mes_num>\d{{1,2}})/)?(?P<ano>20\d\d)")
 
 # Nome no perfil (sem acento, minúsculo) -> como a vaga escreve. Outras linguagens vêm de vaga["linguagens"].
 # "sql server" vem antes de "sql": o trecho achado sai do texto, então "SQL Server" não conta como "SQL".
@@ -47,7 +53,7 @@ GENERICOS = {"banco de dados": ("sql", "banco de dados"), "bancos de dados": ("s
 
 def calcular_nota(vaga: dict, perfil: dict) -> dict:
     """70% tecnologias (peso das pedidas que o perfil cobre; Python e IA/backend pesam mais) + 30% área, com tetos para exigência
-    eliminatória (período, graduação concluída) e para vaga fora do objetivo (suporte, vendas)."""
+    eliminatória (período, graduação concluída, formatura até uma data antes da do usuário: nota 0) e para vaga fora do objetivo (suporte, vendas)."""
     titulo = _sem_acento(vaga["titulo"])
     descricao = _sem_acento(vaga["descricao"])
 
@@ -91,6 +97,14 @@ def calcular_nota(vaga: dict, perfil: dict) -> dict:
         atencao.append(f"exige {periodo.group(1)}º período (você está no {perfil['formacao']['periodo_atual']}º)")
     if "graduacao concluida" in descricao or _tem_palavra("graduado", titulo):
         atencao.append("exige graduação concluída")
+    conclusao = perfil["formacao"].get("conclusao_prevista")  # "2029-06"
+    exigida = CONCLUSAO_ATE.search(descricao)
+    if conclusao and exigida:
+        ano = int(exigida["ano"])
+        mes = MESES.index(exigida["mes"]) + 1 if exigida["mes"] else int(exigida["mes_num"] or 12)
+        ano_perfil, mes_perfil = (int(parte) for parte in conclusao.split("-"))
+        if (ano, mes) < (ano_perfil, mes_perfil):
+            atencao.append(f"exige formatura até {mes:02d}/{ano} (a sua é {mes_perfil:02d}/{ano_perfil})")
     if atencao:
         nota = min(nota, NOTA_MAX_ELIMINATORIA)
     if fora_do_objetivo:

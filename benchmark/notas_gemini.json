@@ -1,0 +1,182 @@
+{
+  "25": {
+    "nota": 80,
+    "motivo": "Vaga na área de dados em Goiânia e compatível com o curso, embora com foco em Power BI e suporte relatorial.",
+    "modelo": "gemini-3.5-flash"
+  },
+  "1": {
+    "nota": 0,
+    "motivo": "A vaga é focada exclusivamente em suporte técnico, helpdesk e infraestrutura de TI, áreas que você prefere evitar.",
+    "modelo": "gemini-3.5-flash"
+  },
+  "2": {
+    "nota": 0,
+    "motivo": "A vaga é focada em infraestrutura e suporte técnico de primeiro nível, áreas que estão expressamente fora do seu interesse.",
+    "modelo": "gemini-3.5-flash"
+  },
+  "3": {
+    "nota": 88,
+    "motivo": "Vaga presencial em Goiânia na área de dados com excelente compatibilidade com o curso de Engenharia de Software e o domínio em SQL e tratamento de dados.",
+    "modelo": "gemini-3.5-flash"
+  },
+  "4": {
+    "nota": 0,
+    "motivo": "A vaga é nas áreas de Suporte Técnico, Infraestrutura e Redes de Computadores, que são expressamente indesejadas pelo seu perfil.",
+    "modelo": "gemini-3.5-flash"
+  },
+  "5": {
+    "nota": 60,
+    "motivo": "A vaga é em Goiânia e aceita Java (que você domina o básico), mas o foco em desenvolvimento web geral não prioriza suas áreas principais de Dados, IA e Python.",
+    "modelo": "gemini-3.5-flash"
+  },
+  "6": {
+    "nota": 35,
+    "motivo": "A vaga inclui suporte técnico a usuários (função indesejada) e não possui foco em Dados, IA ou Backend Python.",
+    "modelo": "gemini-3.5-flash"
+  },
+  "7": {
+    "nota": 0,
+    "motivo": "A vaga é focada em suporte técnico, suporte a usuários e redes, áreas que o candidato não tem interesse.",
+    "modelo": "gemini-3.5-flash"
+  },
+  "8": {
+    "nota": 65,
+    "motivo": "Vaga de desenvolvimento em Goiânia compatível com o curso, mas a descrição é genérica e não especifica foco em dados, IA ou Python.",
+    "modelo": "gemini-3.5-flash"
+  },
+  "9": {
+    "nota": 0,
+    "motivo": "A vaga exige que o estudante esteja a partir do 6º período, mas atualmente estou no 4º período.",
+    "modelo": "gemini-3.5-flash"
+  },
+  "10": {
+    "nota": 0,
+    "motivo": "A vaga exige ensino superior concluído (graduação), enquanto a candidata ainda está cursando a faculdade.",
+    "modelo": "gemini-3.5-flash"
+  },
+  "11": {
+    "nota": 60,
+    "motivo": "Vaga remota de nível inicial com stack principal em Java/Spring Boot e React, fora da preferência por Python e Dados, mas valoriza conhecimento em IA.",
+    "modelo": "gemini-3.5-flash"
+  },
+  "12": {
+    "nota": 40,
+    "motivo": "Vaga em Goiânia, mas voltada para rotinas operacionais de CRM, planilhas e suporte a usuários, distante de engenharia de dados, IA ou backend.",
+    "modelo": "gemini-3.5-flash"
+  },
+  "13": {
+    "nota": 40,
+    "motivo": "Vaga em Goiânia na área de dados, porém com foco excessivo em atendimento ao público, suporte administrativo e pouca exigência técnica.",
+    "modelo": "gemini-3.5-flash"
+  },
+  "14": {
+    "nota": 0,
+    "motivo": "A vaga exige atuação presencial em Anápolis, cidade fora dos locais aceitos (Goiânia, Aparecida de Goiânia ou remoto).",
+    "modelo": "gemini-3.5-flash"
+  },
+  "15": {
+    "nota": 75,
+    "motivo": "Vaga remota de estágio em desenvolvimento backend, alinhada com a segunda área de interesse da candidata.",
+    "modelo": "gemini-3.5-flash"
+  },
+  "16": {
+    "nota": 65,
+    "motivo": "Vaga genérica de desenvolvimento de software em formato remoto; é compatível, mas não especifica foco em Dados, IA ou Python.",
+    "modelo": "gemini-3.5-flash"
+  },
+  "17": {
+    "nota": 85,
+    "motivo": "Vaga remota de IA/ML totalmente alinhada ao seu objetivo e formação, com bom fit em Python, Pandas e NumPy, exigindo apenas aprendizado pontual de OpenCV.",
+    "modelo": "gemini-3.5-flash"
+  },
+  "18": {
+    "nota": 0,
+    "motivo": "Exige visitas externas em Belo Horizonte e envolve prestar suporte a clientes, área que você prefere evitar.",
+    "modelo": "gemini-3.5-flash"
+  },
+  "19": {
+    "nota": 0,
+    "motivo": "A vaga exige previsão de conclusão da faculdade até dezembro de 2028, mas a formatura da candidata está prevista para junho de 2029.",
+    "modelo": "gemini-3.5-flash"
+  },
+  "20": {
+    "nota": 0,
+    "motivo": "A vaga exige estar no último ano da graduação ou ser recém-formado, além de ser focada em DevOps e automação de infraestrutura.",
+    "modelo": "gemini-3.5-flash"
+  },
+  "21": {
+    "nota": 0,
+    "motivo": "A vaga é focada em suporte técnico e atendimento a usuários, áreas que não correspondem aos objetivos de carreira da candidata.",
+    "modelo": "gemini-3.5-flash"
+  },
+  "22": {
+    "nota": 0,
+    "motivo": "A vaga é totalmente focada em suporte técnico, help desk e infraestrutura, áreas que não correspondem ao seu objetivo profissional.",
+    "modelo": "gemini-3.5-flash"
+  },
+  "23": {
+    "nota": 10,
+    "motivo": "A vaga é focada em suporte técnico, help desk e infraestrutura de redes/hardware, áreas que você não deseja.",
+    "modelo": "gemini-3.5-flash"
+  },
+  "24": {
+    "nota": 95,
+    "motivo": "Vaga na área principal de interesse (Dados e IA) localizada em Aparecida de Goiânia, com requisitos de Python e Machine Learning perfeitamente alinhados ao seu perfil e pesquisas.",
+    "modelo": "gemini-3.5-flash"
+  },
+  "26": {
+    "nota": 80,
+    "motivo": "Vaga remota na área de dados com total compatibilidade de curso, idioma e conhecimentos em Python e SQL.",
+    "modelo": "gemini-3.5-flash"
+  },
+  "27": {
+    "nota": 96,
+    "motivo": "Vaga remota 100% alinhada com o foco principal em IA e Dados, exigindo exatamente o stack que a candidata já domina (Python, pandas, ML, RAG e agentes).",
+    "modelo": "gemini-3.5-flash"
+  },
+  "28": {
+    "nota": 85,
+    "motivo": "A vaga é remota e na área principal de interesse (Engenharia de Dados), alinhada com suas habilidades em Python, SQL e manipulação de dados.",
+    "modelo": "gemini-3.5-flash"
+  },
+  "29": {
+    "nota": 35,
+    "motivo": "A vaga é muito operacional (cadastramento de produtos e marcações) e não envolve desenvolvimento de software, engenharia de dados ou IA.",
+    "modelo": "gemini-3.5-flash"
+  },
+  "30": {
+    "nota": 35,
+    "motivo": "A vaga é focada em BI, Power BI e suporte a usuários, desviando do objetivo principal em IA, Engenharia de Dados e Backend.",
+    "modelo": "gemini-3.5-flash"
+  },
+  "31": {
+    "nota": 95,
+    "motivo": "Vaga remota focada em dados, automação e IA com Python e PostgreSQL, combinando perfeitamente com suas preferências e projetos.",
+    "modelo": "gemini-3.5-flash"
+  },
+  "32": {
+    "nota": 85,
+    "motivo": "Vaga remota na área de dados, totalmente alinhada ao objetivo e com forte aderência aos conhecimentos em Python, SQL e análise de dados.",
+    "modelo": "gemini-3.5-flash"
+  },
+  "33": {
+    "nota": 95,
+    "motivo": "Vaga remota perfeitamente alinhada com os alvos de Dados, Agentes de IA e Automação, áreas nas quais o candidato possui forte portfólio prático.",
+    "modelo": "gemini-3.5-flash"
+  },
+  "34": {
+    "nota": 90,
+    "motivo": "Vaga remota na área de dados, excelente alinhamento com seu foco e você atende a todos os diferenciais como Python, SQL e pesquisa acadêmica em análise de dados.",
+    "modelo": "gemini-3.5-flash"
+  },
+  "35": {
+    "nota": 95,
+    "motivo": "A vaga é na área prioritária de IA e dados, presencial em Aparecida de Goiânia e o perfil atende perfeitamente a todos os requisitos de período e habilidades técnicas.",
+    "modelo": "gemini-3.5-flash"
+  },
+  "36": {
+    "nota": 0,
+    "motivo": "A vaga exige conhecimento avançado em alemão e inglês, idioma que não consta no perfil.",
+    "modelo": "gemini-3.5-flash"
+  }
+}

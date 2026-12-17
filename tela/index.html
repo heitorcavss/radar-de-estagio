@@ -96,6 +96,24 @@
     }
     .atalho:hover { background: var(--cartao); }
 
+    /* conversas antigas: a lista rola sozinha e o rodapé continua no fim da barra */
+    #conversas-recentes {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .conversa-antiga {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;   /* título longo termina em "…" */
+      color: var(--texto-fraco);
+    }
+    .conversa-antiga.atual { background: var(--cartao); color: var(--texto); }
+    .sem-conversas { margin: 0 10px; font-size: 12px; color: var(--texto-fraco); }
+
     .rodape {
       margin-top: auto;   /* empurra o rodapé para o fim da barra */
       padding: 12px 6px 0;
@@ -273,6 +291,10 @@
     <button class="atalho" data-acao="vagas-salvas">Vagas salvas</button>
     <button class="atalho" data-pergunta="Mostre o meu perfil: o que está no meu currículo?">Meu currículo</button>
 
+    <!-- conversas que o ADK guardou (radar_estagio/.adk); clicar reabre e dá para continuar -->
+    <div class="rotulo">CONVERSAS</div>
+    <div id="conversas-recentes"></div>
+
     <div class="rodape">
       <span class="status" id="status">conectando…</span>
     </div>
@@ -350,6 +372,9 @@
     const entrada = document.getElementById("entrada");
     const botao = document.getElementById("enviar");
     const status = document.getElementById("status");
+    const listaDeConversas = document.getElementById("conversas-recentes");
+    const SESSOES = `${SERVIDOR}/apps/${APP}/users/${USUARIO}/sessions`;  // rotas do ADK para as conversas
+    const MAX_CONVERSAS = 30;
 
     // ---------- Markdown -> HTML ----------
     // O agente responde em Markdown (**negrito**, ### título, * item, [texto](link)).
@@ -435,25 +460,109 @@
       return div;
     }
 
-    // Pede ao ADK uma sessão nova. Não chama o Gemini.
-    async function criarSessao() {
+    // Confere se o servidor está de pé (GET /saude). Não cria conversa nem chama o Gemini.
+    async function verificarServidor() {
       status.className = "status";
       status.textContent = "conectando…";
       try {
-        const resposta = await fetch(`${SERVIDOR}/apps/${APP}/users/${USUARIO}/sessions`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: "{}",
-        });
+        const resposta = await fetch(`${SERVIDOR}/saude`);
         if (!resposta.ok) throw new Error("o servidor respondeu " + resposta.status);
-        idDaSessao = (await resposta.json()).id;
         status.className = "status ok";
         status.textContent = "agente conectado";
+        return true;
       } catch {
-        idDaSessao = null;
         status.className = "status fora";
         status.textContent = "servidor do radar desligado";
         mostrar("Não consegui falar com o servidor do radar em " + SERVIDOR + ". Ele está rodando?", "erro");
+        return false;
+      }
+    }
+
+    // Pede ao ADK uma conversa nova. Só acontece na primeira mensagem, para não guardar conversas vazias.
+    async function criarSessao() {
+      const resposta = await fetch(SESSOES, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: "{}",
+      });
+      if (!resposta.ok) throw new Error("o servidor respondeu " + resposta.status);
+      return (await resposta.json()).id;
+    }
+
+    // ---------- Conversas antigas ----------
+    // O ADK guarda cada conversa (sessão) com os eventos: mensagens, chamadas de ferramenta e respostas.
+    // A lista do ADK vem sem os eventos, então cada conversa é aberta para achar a primeira pergunta (o título).
+    function primeiraPergunta(sessao) {
+      for (const evento of sessao.events ?? []) {
+        if (evento.author !== "user") continue;
+        for (const parte of evento.content?.parts ?? []) {
+          if (parte.text) return parte.text;
+        }
+      }
+      return null;  // conversa sem mensagem: fica fora da lista
+    }
+
+    async function carregarConversas() {
+      try {
+        const resposta = await fetch(SESSOES);
+        if (!resposta.ok) throw new Error();
+        const sessoes = (await resposta.json())
+          .sort((a, b) => b.lastUpdateTime - a.lastUpdateTime)  // a mais recente primeiro
+          .slice(0, MAX_CONVERSAS);
+        const completas = await Promise.all(sessoes.map((s) => fetch(`${SESSOES}/${s.id}`).then((r) => r.json())));
+
+        const botoes = [];
+        for (const sessao of completas) {
+          const titulo = primeiraPergunta(sessao);
+          if (!titulo) continue;
+          const botao = document.createElement("button");
+          botao.className = "atalho conversa-antiga" + (sessao.id === idDaSessao ? " atual" : "");
+          botao.textContent = titulo;  // textContent: o texto da conversa nunca vira HTML
+          botao.title = titulo;
+          botao.dataset.id = sessao.id;
+          botao.addEventListener("click", () => abrirConversa(sessao.id));
+          botoes.push(botao);
+        }
+        if (!botoes.length) {
+          const vazio = document.createElement("p");
+          vazio.className = "sem-conversas";
+          vazio.textContent = "Nenhuma conversa ainda.";
+          botoes.push(vazio);
+        }
+        listaDeConversas.replaceChildren(...botoes);
+      } catch {
+        listaDeConversas.replaceChildren();  // sem servidor, a lista só fica vazia
+      }
+    }
+
+    function marcarConversaAtual() {
+      for (const botao of listaDeConversas.querySelectorAll(".conversa-antiga")) {
+        botao.classList.toggle("atual", botao.dataset.id === idDaSessao);
+      }
+    }
+
+    // Reabre uma conversa: mostra o que foi dito e passa a mandar as mensagens novas para ela.
+    // Só lê o que está salvo: não chama o Gemini.
+    async function abrirConversa(id) {
+      if (ocupado) return;
+      try {
+        const resposta = await fetch(`${SESSOES}/${id}`);
+        if (!resposta.ok) throw new Error("o servidor respondeu " + resposta.status);
+        const sessao = await resposta.json();
+        idDaSessao = id;
+        mensagens.replaceChildren();
+        for (const evento of sessao.events) {
+          if (evento.author === "user") {
+            for (const parte of evento.content?.parts ?? []) {
+              if (parte.text) mostrar(parte.text, "usuario");
+            }
+          } else {
+            mostrarEventos([evento]);
+          }
+        }
+        marcarConversaAtual();
+      } catch (erro) {
+        mostrar("Não consegui abrir essa conversa: " + erro.message, "erro");
       }
     }
 
@@ -526,7 +635,7 @@
 
     async function enviar(texto) {
       texto = texto.trim();
-      if (!texto || !idDaSessao || ocupado) return;
+      if (!texto || ocupado) return;
 
       ocupado = true;
       botao.disabled = true;
@@ -534,6 +643,9 @@
       const pensando = mostrar("pensando…", "aviso");
 
       try {
+        if (!idDaSessao) {
+          idDaSessao = await criarSessao();  // primeira mensagem desta conversa
+        }
         const eventos = await perguntar(texto);
         pensando.remove();
         mostrarEventos(eventos);
@@ -544,6 +656,7 @@
         ocupado = false;
         botao.disabled = false;
         entrada.focus();
+        carregarConversas();  // a conversa nova (ou a que andou) sobe para o topo da lista
       }
     }
 
@@ -587,15 +700,16 @@
       });
     });
 
-    // Nova conversa: limpa a tela, volta a tela inicial e pede outra sessão ao ADK.
+    // Nova conversa: limpa a tela e volta à tela inicial. A sessão no ADK só é criada na primeira mensagem.
     document.getElementById("novo-chat").addEventListener("click", () => {
       if (ocupado) return;
       mensagens.replaceChildren();
       inicio.hidden = false;
-      criarSessao();
+      idDaSessao = null;
+      marcarConversaAtual();
     });
 
-    criarSessao();
+    verificarServidor().then((ligado) => { if (ligado) carregarConversas(); });
   </script>
 </body>
 </html>

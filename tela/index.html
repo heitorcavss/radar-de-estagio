@@ -268,9 +268,9 @@
       Nova conversa
     </button>
 
-    <!-- cada atalho manda uma frase pronta para o agente; `data-pergunta` guarda essa frase -->
+    <!-- `data-pergunta` manda uma frase pronta para o agente; `data-acao="vagas-salvas"` lê o banco direto (GET /vagas) -->
     <div class="rotulo">ATALHOS</div>
-    <button class="atalho" data-pergunta="Quais vagas você já salvou?">Vagas salvas</button>
+    <button class="atalho" data-acao="vagas-salvas">Vagas salvas</button>
     <button class="atalho" data-pergunta="Mostre o meu perfil: o que está no meu currículo?">Meu currículo</button>
 
     <div class="rodape">
@@ -302,9 +302,9 @@
               <strong>Dados e IA</strong>
               <span>Busca estágios de dados, ciência de dados ou IA</span>
             </button>
-            <button class="sugestao" data-pergunta="Quais vagas você já salvou?">
+            <button class="sugestao" data-acao="vagas-salvas">
               <strong>Vagas já vistas</strong>
-              <span>Lista as vagas salvas no banco, sem busca nova</span>
+              <span>Lista as vagas salvas no banco, na hora e sem chamar o agente</span>
             </button>
             <button class="sugestao" data-colar="Avalie esta vaga:&#10;Título: &#10;Descrição: ">
               <strong>Avaliar uma vaga</strong>
@@ -487,6 +487,43 @@
       }
     }
 
+    // ---------- Vagas salvas, direto da API ----------
+    // Não passa pelo agente: o GET /vagas lê o banco e já traz a nota (regra, sem LLM). Por isso é na hora e de graça.
+    // A lista vira Markdown e usa o mesmo conversor das respostas do agente, que escapa o texto antes.
+    function vagasParaMarkdown(vagas) {
+      if (!vagas.length) return "Ainda não há vagas salvas. Peça uma busca no chat: as vagas encontradas ficam salvas.";
+      const linhas = [`### Vagas salvas (${vagas.length})`, "Direto do banco, sem chamar o agente.", ""];
+      vagas.forEach((vaga, i) => {
+        const nota = vaga.compatibilidade ? ` · nota **${vaga.compatibilidade.nota}/100**` : "";
+        const local = [vaga.empresa, vaga.cidade, vaga.modalidade].filter(Boolean).join(" · ") || "local não informado";
+        linhas.push(`**${i + 1}. ${vaga.titulo}**${nota}`, local);
+        const c = vaga.compatibilidade;
+        if (c) {
+          if (c.voce_ja_tem.length) linhas.push("Você já tem: " + c.voce_ja_tem.join(", "));
+          if (c.em_estudo.length) linhas.push("Em estudo: " + c.em_estudo.join(", "));
+          if (c.lacunas.length) linhas.push("Lacunas: " + c.lacunas.join(", "));
+          if (c.atencao.length) linhas.push("**Atenção:** " + c.atencao.join("; "));
+          if (c.sem_requisitos_claros) linhas.push("Sem requisitos claros: nota pouco confiável.");
+        }
+        if (vaga.url) linhas.push(`[Ver vaga](${vaga.url})`);
+        linhas.push("");  // linha vazia: cada vaga vira um parágrafo
+      });
+      return linhas.join("\n");
+    }
+
+    async function mostrarVagasSalvas() {
+      if (ocupado) return;
+      mostrar("Vagas salvas", "usuario");
+      try {
+        const resposta = await fetch(`${SERVIDOR}/vagas?limite=20`);
+        if (!resposta.ok) throw new Error("o servidor respondeu " + resposta.status);
+        const dados = await resposta.json();
+        mostrar(vagasParaMarkdown(dados.vagas), "agente");
+      } catch (erro) {
+        mostrar("Não consegui ler as vagas salvas: " + erro.message, "erro");
+      }
+    }
+
     async function enviar(texto) {
       texto = texto.trim();
       if (!texto || !idDaSessao || ocupado) return;
@@ -533,10 +570,12 @@
     });
 
     // Sugestões e atalhos: `data-pergunta` envia na hora; `data-colar` só preenche a caixa
-    // (para a vaga, que você ainda precisa colar antes de enviar).
-    document.querySelectorAll("[data-pergunta], [data-colar]").forEach((elemento) => {
+    // (para a vaga, que você ainda precisa colar antes de enviar); `data-acao` chama a API direto.
+    document.querySelectorAll("[data-pergunta], [data-colar], [data-acao]").forEach((elemento) => {
       elemento.addEventListener("click", () => {
-        if (elemento.dataset.pergunta) {
+        if (elemento.dataset.acao === "vagas-salvas") {
+          mostrarVagasSalvas();
+        } else if (elemento.dataset.pergunta) {
           entrada.value = "";  // o que estava escrito na caixa não fica sobrando
           ajustarAltura();
           enviar(elemento.dataset.pergunta);

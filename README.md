@@ -255,9 +255,6 @@ no processo.
 - [x] Benchmark: nota da regra x minhas notas x nota do Gemini
 - [x] API em FastAPI e servidor único com a tela
 - [x] Conversas antigas na tela
-- [ ] Híbrido: o LLM lê o texto da vaga para marcar cortes e avisos que a regra não vê
-- [ ] Busca no currículo por requisito da vaga, e não pela descrição inteira
-- [ ] Busca por significado nas vagas salvas
 
 ## 👤 Autor
 

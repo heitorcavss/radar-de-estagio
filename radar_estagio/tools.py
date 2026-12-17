@@ -178,7 +178,10 @@ def _converter_vaga_serpapi(vaga: dict) -> dict:
 # Termos usados quando o usuário não dá tema. Medidos no SerpApi: "estágio TI Goiânia" (7 vagas),
 # "estágio dados Goiânia" (5) e "estagiário programação Goiânia" (10). "python" sozinho zerou.
 TERMOS_BUSCA_PADRAO = ["TI", "dados", "programação"]
-TEMA_REMOTO_PADRAO = "desenvolvedor"  # "estágio desenvolvedor remoto" trouxe 10 vagas remotas
+# Buscas remotas quando o usuário não dá tema (uma busca cada). Objetivo de 12/2026: dados e IA primeiro, desenvolvimento
+# ainda conta. "estágio dados remoto": 9 de 10 passam no filtro, 5 com nota 70+; "estágio desenvolvedor remoto": 5 de 10, 1.
+# Em Goiânia, IA quase não tem estágio ("estágio inteligência artificial Goiânia": 1 vaga), então não vira termo.
+TEMAS_REMOTOS_PADRAO = ["dados", "desenvolvedor"]
 
 
 def buscar_vagas(termos_de_busca: list[str] | None = None) -> dict:
@@ -223,11 +226,11 @@ def buscar_vagas(termos_de_busca: list[str] | None = None) -> dict:
         return {"numero_vagas": 0, "vagas": [], "status": "error",
                 "error_message": "termos_de_busca deve ser uma lista de strings."}
 
-    # sem tema, usa os termos padrão; cada termo é uma busca em Goiânia, mais uma busca remota
+    # sem tema, usa os termos padrão; cada termo é uma busca em Goiânia, mais as buscas remotas (1 com tema, 2 sem)
     termos = [t for t in (termos_de_busca or TERMOS_BUSCA_PADRAO) if isinstance(t, str) and t.strip()]
     termos = (termos or TERMOS_BUSCA_PADRAO)[:MAX_TERMOS]
-    tema_remoto = termos_de_busca[0] if termos_de_busca else TEMA_REMOTO_PADRAO
-    buscas = [f"estágio {t} Goiânia" for t in termos] + [f"estágio {tema_remoto} remoto"]
+    temas_remotos = termos_de_busca[:1] if termos_de_busca else TEMAS_REMOTOS_PADRAO
+    buscas = [f"estágio {t} Goiânia" for t in termos] + [f"estágio {t} remoto" for t in temas_remotos]
 
     respostas = []
     for i, q in enumerate(buscas):

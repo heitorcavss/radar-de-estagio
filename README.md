@@ -3,117 +3,179 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/status-em%20desenvolvimento-f59e0b?style=for-the-badge" alt="Status: em desenvolvimento">
   <img src="https://img.shields.io/badge/Python-3-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python 3">
   <img src="https://img.shields.io/badge/Google%20ADK-agente-4285F4?style=for-the-badge&logo=google&logoColor=white" alt="Google ADK">
   <img src="https://img.shields.io/badge/Gemini-modelo-8E75B2?style=for-the-badge&logo=googlegemini&logoColor=white" alt="Gemini">
-  <img src="https://img.shields.io/badge/SerpApi-Google%20Jobs-10b981?style=for-the-badge" alt="SerpApi: Google Jobs">
+  <img src="https://img.shields.io/badge/FastAPI-API-009688?style=for-the-badge&logo=fastapi&logoColor=white" alt="FastAPI">
+  <img src="https://img.shields.io/badge/MCP-servidor-111827?style=for-the-badge" alt="Servidor MCP">
+  <img src="https://img.shields.io/badge/testes-63%20pytest-22c55e?style=for-the-badge&logo=pytest&logoColor=white" alt="63 testes com pytest">
 </p>
-
-> [!WARNING]
-> 🚧 **Projeto em desenvolvimento.** O agente já busca e analisa vagas reais, mas várias partes ainda estão sendo construídas (veja o [roadmap](#roadmap)).
 
 ## 📡 O que é
 
-Agente de IA que procura vagas de **estágio em TI** (Goiânia e remoto), descarta as que não fazem sentido para um estudante e compara cada vaga que sobra com o meu currículo: dá uma nota de compatibilidade, mostra o que eu já tenho e o que falta.
+Agente de IA que procura vagas de **estágio em TI** (Goiânia e remoto), descarta as que não servem para um estudante e
+compara cada vaga que sobra com o meu currículo: dá uma nota de compatibilidade, mostra o que eu já tenho, o que estou
+estudando e o que falta.
 
-Feito com **Python**, **Google ADK** e **Gemini**, usando vagas reais do **Google Jobs** (via SerpApi).
+A parte que precisa ser confiável (filtro, nota, banco) é **regra em código**, e foi medida contra as minhas próprias notas
+em 36 vagas reais. O **LLM** (Gemini) fica com o que regra não faz bem: entender o pedido, escolher a ferramenta, ler um
+print de vaga e escrever a resposta.
 
 ## 🎯 Por que existe
 
-Procurar estágio em sites de vaga dá muito trabalho manual: metade dos anúncios marcados como "estágio" pede anos de experiência, é de outra área ou é de outra cidade. Este projeto faz esse filtro por mim e ajuda a decidir em quais vagas vale a pena me candidatar primeiro.
+Procurar estágio em sites de vaga dá muito trabalho manual: metade dos anúncios marcados como "estágio" pede anos de
+experiência, é de outra área ou é de outra cidade. Este projeto faz esse filtro por mim e ajuda a decidir em quais vagas
+vale a pena me candidatar primeiro.
 
 ## ⚙️ Como funciona
 
 ```mermaid
 flowchart TD
-    U(["💬 Pergunta<br/>'tem estágio de backend?'"]) --> A["🤖 Agente<br/>Gemini + Google ADK"]
-    A -->|buscar_vagas| S["🔎 Google Jobs<br/>via SerpApi"]
-    S --> D["🧹 Remove duplicadas"]
-    D --> F{"🚦 Filtro de regras"}
+    T(["🖥️ Tela de chat<br/>localhost:8000"]) -->|mensagem| A["🤖 Agente<br/>Gemini + Google ADK"]
+    T -->|GET /vagas · POST /vagas/analisar| API["⚡ API FastAPI<br/>só regra, sem LLM"]
+    A -->|ferramentas via MCP| M["🔌 Servidor MCP"]
+    M --> S["🔎 Google Jobs<br/>via SerpApi"]
+    S --> F{"🚦 Filtro de regras"}
     F -->|não serve| X["❌ Descartada"]
-    F -->|passa| C["🧮 Compatibilidade<br/>calculada em código"]
+    F -->|passa| C["🧮 Nota em código"]
     P["📄 perfil.json<br/>tirado do currículo"] --> C
-    C --> B[("🗄️ Banco SQLite<br/>salva e marca nova ou já vista")]
-    B --> R(["📊 Vagas ordenadas por nota<br/>Você já tem · Lacunas · Atenção"])
-    A -->|listar_vagas_salvas| B
+    C --> B[("🗄️ SQLite<br/>vagas salvas")]
+    API --> B
+    API --> C
 ```
 
-1. **Busca:** o agente transforma o pedido em termos curtos (por exemplo, "dados", "backend") e faz uma busca em Goiânia por termo, mais uma busca de vagas remotas. Sem tema, usa termos gerais de TI.
-2. **Limpeza:** a mesma vaga aparece em vários sites com IDs diferentes, então as duplicadas são removidas por título + empresa.
+Um servidor só (`uvicorn radar_estagio.api:app`) entrega a tela, o agente e a API. O chat passa pelo agente; o que é só
+regra (ver as vagas salvas, dar nota a uma vaga colada) a tela pede direto à API, na hora e sem gastar o Gemini.
+
+1. **Busca:** o agente transforma o pedido em termos curtos (por exemplo, "dados", "backend") e faz uma busca em Goiânia
+   por termo, mais uma remota. Sem tema, faz 5 buscas: "TI", "dados" e "programação" em Goiânia, e "dados" e
+   "desenvolvedor" remoto (escolhidas medindo quantas vagas cada termo traz e quantas passam no filtro).
+2. **Limpeza:** a mesma vaga aparece em vários sites, então as repetidas saem (mesmo título e empresa).
 3. **Filtro (só barra com certeza):** uma vaga sai quando
    - não é de TI (nem no título nem na descrição);
    - não é estágio;
-   - pede 2 anos ou mais de experiência, ou é pleno/sênior/auxiliar/aprendiz;
+   - pede anos de experiência, ou é pleno/sênior;
    - é presencial fora de Goiânia/Aparecida;
    - é de programação e não usa nenhuma das linguagens que eu sei.
 
    Na dúvida (informação faltando), a vaga fica.
-4. **Compatibilidade (calculada em código, sem modelo):** o programa compara cada vaga com o perfil por palavras-chave, então a mesma vaga sempre recebe a mesma nota. O agente só apresenta o resultado:
-   - **nota de 0 a 100**;
-   - **Você já tem:** requisitos da vaga que o perfil cobre;
-   - **Lacunas:** o que falta;
-   - **Atenção:** quando há uma exigência eliminatória (por exemplo, período mínimo da faculdade). Nesse caso a nota fica limitada a 60.
+4. **Nota de 0 a 100 (código, sem modelo):** a mesma vaga sempre recebe a mesma nota.
+   - **70 pontos de tecnologias:** quanto do que a vaga pede o perfil cobre. Python vale 3; FastAPI, LLMs e SQL valem 2;
+     as demais, 1. O que está em estudo vale metade. Vaga sem nenhuma tecnologia reconhecida fica no meio (não é boa
+     nem ruim: é falta de informação).
+   - **30 pontos de área:** dados e IA valem o máximo; backend, um pouco menos; suporte, infraestrutura e redes ficam
+     fora do objetivo (nota no máximo 50).
+   - **Corte (nota 0):** exigência que eu não cumpro, como período maior que o meu, graduação concluída ou formatura até
+     uma data antes da minha. Se não posso me candidatar, a vaga não vale nada.
+   - A resposta mostra **Você já tem**, **Em estudo**, **Lacunas** e **Atenção** (cortes e cidade fora de Goiânia).
+5. **Banco:** as vagas que passam no filtro ficam salvas em SQLite e voltam marcadas como **nova** ou **já vista**. A nota
+   não é guardada: é recalculada a cada consulta, com as regras e o perfil atuais.
 
-   ```mermaid
-   pie showData title Peso da nota de compatibilidade
-       "Tecnologias e conhecimentos pedidos" : 70
-       "Área e nível da vaga" : 30
-   ```
+### 🧠 O que é regra e o que é LLM
 
-   Dentro dos 70 pontos das tecnologias, as do meu objetivo pesam mais: Python vale 3; FastAPI, LLMs e SQL valem 2; as demais valem 1.
+| Parte | Quem faz | Por quê |
+|---|---|---|
+| Filtro, nota, banco, API | **Regra em código** | Precisa dar sempre o mesmo resultado, ser de graça e poder ser testada |
+| Entender o pedido e montar os termos de busca | LLM | Linguagem natural ("tem algo de dados remoto?") |
+| Escolher a ferramenta e escrever a resposta | LLM | É o papel do agente |
+| Ler uma vaga a partir de um print | LLM (Gemini lê imagem) | Regra não lê imagem |
+| Achar no currículo os trechos parecidos com a vaga | Embeddings (RAG) | Busca por significado; é só evidência e não muda a nota |
 
-5. **Banco de dados:** as vagas que passaram no filtro são salvas em um banco SQLite local. Cada vaga volta marcada como **Nova** ou **Já vista**, e a nota não é guardada: é recalculada a cada consulta, com as regras e o perfil atuais.
+O [benchmark](#-benchmark-a-nota-bate-com-a-minha) mostra por que a nota ficou em código, e também onde ela erra.
 
-### Outras ferramentas
+## 📏 Benchmark: a nota bate com a minha?
 
-Além da busca, o agente tem duas ferramentas avulsas:
+Dei nota de 0 a 100 a **36 vagas reais** (só as que passam no filtro), sem ver a nota do agente, e comparei.
 
-- **`listar_vagas_salvas`:** deixa perguntar "o que eu já vi de backend?" sem fazer uma busca nova (não gasta a cota da SerpApi).
-- **`analisar_vaga`:** recebe o título e o texto de uma vaga colada na conversa, **ou um print dela** (o Gemini lê a imagem e avisa se o print vem cortado), e devolve a mesma análise (nota, o que você já tem, lacunas, atenção). Também mostra **os trechos do currículo mais parecidos com a vaga** (busca por significado, com embeddings do Gemini e ChromaDB): é um apoio para a candidatura e não muda a nota. Não busca vagas nem salva nada.
+**Rodada 1 (23 vagas):** ajustei as regras uma de cada vez, medindo a cada passo.
+
+| Passo | Diferença média | Perto (< 15 pontos) | Mesma faixa | Mesma ordem |
+|---|---|---|---|---|
+| Linha de base | 23,1 | 8 de 23 | 7 de 23 | 57% |
+| Corte (nota 0) e formatura | 16,4 | 11 | 9 | 74% |
+| Dados e IA no máximo de área | 15,5 | – | – | – |
+| Perfil com o currículo novo | 14,8 | 12 | 10 | 77% |
+| Sem requisitos no meio; visão computacional é IA; redes e infraestrutura fora | **9,7** | **15** | **18** | **82%** |
+
+**Rodada 2 (13 vagas novas, de dados e IA):** medi **sem mexer nas regras**, para ver se o ajuste vale para vagas que ele
+não viu. E comparei com uma nota dada pelo Gemini, com o mesmo critério e o mesmo perfil ([`nota_gemini.py`](benchmark/nota_gemini.py)).
+
+| | Regra | Gemini |
+|---|---|---|
+| Rodada 1: diferença média / mesma ordem | **9,7** / **82%** | 24,8 / 79% |
+| Rodada 2: diferença média / mesma ordem | **16,6** / 52% | 17,8 / **71%** |
+| Todas (36): diferença média / mesma ordem | **12,2** / 76% | 22,3 / **83%** |
+
+O que isso mostra:
+
+- **Parte do acerto da rodada 1 era sobreajuste:** nas vagas novas a diferença subiu de 9,7 para 16,6.
+- **A regra acerta a escala; o Gemini acerta a ordem.** O Gemini leu o que palavra-chave não lê: vaga em Anápolis
+  (a SerpApi dizia Goiânia), anúncio em alemão, visitas em Belo Horizonte, "último ano da graduação". Mas foi radical:
+  deu 0 a vagas de suporte em que eu dei 50.
+- **O que sobra para a regra é leitura de texto:** idioma, "desejável" (conta como lacuna), cidade escrita só na
+  descrição, tipo de trabalho com dados (BI, RH, engenharia).
+
+Por isso a nota continua em código, e o próximo passo natural é um híbrido: a regra dá o número e o LLM só lê o texto para
+marcar cortes e avisos. As notas, as vagas e as respostas do Gemini estão em [`benchmark/`](benchmark/).
+
+## 🖥️ Tela e API
+
+A tela ([`tela/index.html`](tela/index.html)) é HTML, CSS e JavaScript puros, sem framework:
+
+- conversa com o agente, com as respostas formatadas;
+- **conversas antigas na lateral:** o ADK guarda cada conversa (`radar_estagio/.adk/`), e clicar reabre e continua de
+  onde parou;
+- **Vagas salvas** lê a API direto: aparece na hora, sem passar pelo agente.
+
+A API ([`radar_estagio/api.py`](radar_estagio/api.py)) é montada no mesmo app do ADK (`get_fast_api_app`) e chama as
+mesmas funções que o agente usa pelo MCP, sem regra duplicada:
+
+| Rota | O que faz | Custo |
+|---|---|---|
+| `GET /vagas?area=&modalidade=&limite=` | Vagas salvas, com a nota | nenhum |
+| `POST /vagas/analisar` | Nota de uma vaga colada (título e descrição) | nenhum; `?evidencias=true` traz os trechos do currículo (1 chamada de embedding) |
+| `GET /saude` | Diz se o servidor está de pé | nenhum |
+| `/run`, sessões | O chat (rotas do ADK) | Gemini e, nas buscas, SerpApi |
+
+Entradas inválidas (título vazio, área que não existe, limite fora de 1 a 100) devolvem **422**; falha no banco ou no
+perfil, **503**. A documentação interativa fica em `http://localhost:8000/docs`.
+
+```bash
+curl -X POST http://localhost:8000/vagas/analisar -H "Content-Type: application/json" \
+     -d '{"titulo": "Estágio em Ciência de Dados", "descricao": "Requisitos: Python, SQL, pandas e Power BI."}'
+```
+
+```json
+{"compatibilidade": {"nota": 90, "voce_ja_tem": ["Python", "sql", "pandas"], "em_estudo": [],
+ "lacunas": ["power bi"], "atencao": [], "sem_requisitos_claros": false}, "evidencias": null}
+```
 
 ### Servidor MCP
 
-As ferramentas (`buscar_vagas`, `listar_vagas_salvas`, `analisar_vaga` e `carregar_perfil`) ficam em um **servidor MCP** (`radar_estagio/mcp_server.py`). O agente do ADK liga o servidor como um processo à parte e descobre as ferramentas por ele, em vez de importá-las. As funções continuam em `tools.py`; o servidor só as oferece pelo protocolo. Com isso, qualquer cliente MCP (por exemplo, o Claude Desktop) pode usar o radar, e não só o `adk web`.
-
-```bash
-python -m radar_estagio.mcp_server   # fala por stdio: quem conecta é o cliente MCP, não dá para usar direto no terminal
-```
+As ferramentas (`buscar_vagas`, `listar_vagas_salvas`, `analisar_vaga` e `carregar_perfil`) ficam em um **servidor MCP**
+([`mcp_server.py`](radar_estagio/mcp_server.py)). O agente liga o servidor como um processo à parte e descobre as
+ferramentas por ele. Com isso, qualquer cliente MCP (o Claude Desktop, por exemplo) pode usar o radar.
 
 > [!NOTE]
 > O agente **nunca se candidata nem envia nada** em nome do usuário: ele só busca e organiza.
-
-## 💡 Exemplo de uso
-
-```
-Você: tem estágio de dados?
-
-KvSBOT: Encontrei 4 vagas de dados. Da mais compatível para a menos:
-
-1. Estágio em Engenharia de Dados (Empresa X, Goiânia, híbrido)
-   Tecnologias: Python, SQL
-   Nota: 82
-   Você já tem: Python, SQL, PostgreSQL
-   Lacunas: Airflow
-   Link: ...
-```
-
-*(exemplo ilustrativo do formato da resposta)*
 
 ## 🛠️ Tecnologias
 
 | Parte | Tecnologia |
 |---|---|
-| Agente | [Google ADK](https://google.github.io/adk-docs/) |
-| Modelo | Gemini |
+| Agente | [Google ADK](https://google.github.io/adk-docs/) com Gemini |
+| Ferramentas | Servidor [MCP](https://modelcontextprotocol.io/) |
+| API e servidor | [FastAPI](https://fastapi.tiangolo.com/) e Uvicorn |
 | Fonte de vagas | Google Jobs via [SerpApi](https://serpapi.com/) |
 | Banco de dados | SQLite com [SQLAlchemy](https://www.sqlalchemy.org/) |
-| Tela própria | HTML, CSS e JavaScript puros, falando com o `adk api_server` |
-| Linguagem | Python 3 |
+| Busca no currículo (RAG) | Embeddings do Gemini e [ChromaDB](https://www.trychroma.com/) |
+| Tela | HTML, CSS e JavaScript puros |
+| Testes | pytest (63 testes, sem gastar API) |
 
 ## 🚀 Como rodar
 
-Pré-requisitos: Python 3, uma chave da [API do Gemini](https://aistudio.google.com/apikey) e uma chave da [SerpApi](https://serpapi.com/) (o plano grátis dá 250 buscas por mês).
+Pré-requisitos: Python 3, uma chave da [API do Gemini](https://aistudio.google.com/apikey) e uma chave da
+[SerpApi](https://serpapi.com/) (o plano grátis dá 250 buscas por mês).
 
 ```bash
 git clone https://github.com/heitorcavss/radar-de-estagio.git
@@ -122,79 +184,80 @@ python -m venv venv
 venv\Scripts\activate        # Windows
 # source venv/bin/activate   # Linux/macOS
 pip install -r requirements.txt
+cp radar_estagio/.env.example radar_estagio/.env   # e preencha as chaves
 ```
 
-Copie o arquivo de exemplo e preencha suas chaves:
+Suba o servidor e abra `http://localhost:8000`:
 
 ```bash
-cp radar_estagio/.env.example radar_estagio/.env
+uvicorn radar_estagio.api:app
 ```
 
-Depois, rode a interface do ADK na pasta do projeto e abra o endereço que aparecer no terminal:
+Para usar com o seu currículo, edite `radar_estagio/perfil.json`. A interface padrão do ADK (`adk web`) também funciona.
+
+> Sem tema, uma pergunta sobre vagas gasta 5 buscas da SerpApi (com tema, 4). Ver as vagas salvas e dar nota a uma vaga
+> colada não gastam nada. O banco (`radar_estagio/radar_estagio.db`) é criado na primeira busca e fica fora do Git.
+
+### Testes e benchmark
 
 ```bash
-adk web
+pytest                              # 63 testes: filtro, nota e API (banco em memória, sem chamar API nenhuma)
+python -m benchmark.comparar        # regra x minhas notas x Gemini nas 36 vagas (lê os arquivos, sem chamar API)
+python -m benchmark.nota_gemini     # pede ao Gemini a nota das vagas que ainda não têm (1 chamada por vaga)
 ```
-
-### Tela própria (opcional)
-
-Em vez do `adk web`, dá para conversar com o agente pela tela em `tela/index.html`: tema escuro, sugestões prontas, atalhos para as vagas salvas e o currículo, e as respostas formatadas. É uma página só, sem framework: ela fala direto com o servidor do ADK (`adk api_server`), que já oferece as rotas para criar a conversa e mandar as mensagens.
-
-Abra dois terminais na pasta do projeto, com o venv ativo:
-
-```bash
-adk api_server --allow_origins http://localhost:8080 .   # o agente, na porta 8000
-python -m http.server 8080 --directory tela              # a página, na porta 8080
-```
-
-E abra `http://localhost:8080`. O `--allow_origins` é necessário porque a página e o servidor estão em portas diferentes: sem ele, o navegador bloqueia as chamadas.
-
-Para usar com o seu currículo, edite `radar_estagio/perfil.json` com a sua formação, habilidades e projetos.
-
-> Cada pergunta sobre vagas gasta de 2 a 4 buscas da SerpApi. Ver as vagas já salvas não gasta nenhuma.
-> O banco (`radar_estagio/radar_estagio.db`) é criado sozinho na primeira busca e fica fora do Git.
 
 ## 📁 Estrutura
 
 ```
 radar_estagio/
-├── agent.py         # o agente: instruções e ferramentas
-├── tools.py         # buscar_vagas, listar_vagas_salvas, analisar_vaga, carregar_perfil e os detectores (TI, estágio, experiência...)
+├── agent.py         # o agente: instruções e ferramentas (via MCP)
+├── api.py           # servidor único: tela, rotas do agente e a API em regra
+├── tools.py         # buscar_vagas, listar_vagas_salvas, analisar_vaga, carregar_perfil e os detectores
 ├── filtro.py        # regras que descartam vagas
 ├── nota.py          # nota de compatibilidade, por palavras-chave
 ├── banco.py         # banco SQLite: salvar e consultar vagas
 ├── curriculo_rag.py # busca no currículo por significado (embeddings do Gemini + ChromaDB)
-├── mcp_server.py    # servidor MCP: oferece as ferramentas do radar a qualquer cliente MCP
+├── mcp_server.py    # servidor MCP: oferece as ferramentas a qualquer cliente MCP
 ├── perfil.json      # perfil tirado do currículo
-├── dados_falsos.py  # vagas falsas do começo do projeto (hoje sem uso)
 └── .env.example     # modelo das chaves de API
-tela/index.html      # tela própria de conversa com o agente (usa o adk api_server)
-docs/banner.svg      # banner deste README
+tela/index.html      # tela de chat
+tests/               # testes do filtro, da nota e da API
+benchmark/           # vagas, minhas notas, notas do Gemini e os scripts que comparam
 NOTAS.md             # diário de decisões, bugs encontrados e o que aprendi
 ```
 
+## ⚠️ Limitações conhecidas
+
+- A nota só enxerga as tecnologias da lista do [`nota.py`](radar_estagio/nota.py) e não lê "desejável": tudo o que a
+  vaga cita conta como requisito.
+- Cidade escrita só no meio da descrição não é lida; o local vem da SerpApi.
+- Idioma do anúncio não é verificado (uma vaga em alemão passou no filtro).
+- Em Goiânia quase não há estágio de IA: a busca "estágio inteligência artificial Goiânia" trouxe 1 vaga.
+- A área da vaga é gravada no banco quando ela é salva; uma melhoria no detector não muda as vagas antigas.
+- O benchmark tem uma pessoa só avaliando, e 36 vagas.
+
 ## 📓 Decisões e aprendizados
 
-O [NOTAS.md](NOTAS.md) registra o caminho do projeto: por que troquei de fonte de vagas (Adzuna e Gupy foram testados e descartados), os bugs que o filtro teve com vagas reais e como foram resolvidos, e o que aprendi de Python e Git no processo.
-
-<a id="roadmap"></a>
+O [NOTAS.md](NOTAS.md) registra o caminho do projeto: por que troquei de fonte de vagas (Adzuna e Gupy foram testados e
+descartados), os bugs que o filtro teve com vagas reais, o RAG no currículo, o servidor MCP e o que aprendi de Python e Git
+no processo.
 
 ## 🗺️ Roadmap
 
-- [x] Agente com busca de vagas (dados falsos, depois reais)
-- [x] Fonte real: Google Jobs via SerpApi
+- [x] Agente com busca de vagas reais (Google Jobs via SerpApi)
 - [x] Filtro de regras (TI, estágio, experiência, cidade, linguagem)
-- [x] Perfil do currículo e análise de compatibilidade
-- [x] Calcular a nota em código (a mesma vaga sempre dá a mesma nota)
-- [x] Salvar as vagas em um banco de dados e marcar nova ou já vista
-- [ ] Avaliar a nota contra as minhas próprias notas em 15 a 20 vagas
-- [x] Busca por significado no currículo (RAG): a `analisar_vaga` mostra os trechos mais próximos da vaga
-- [x] Servidor MCP: as ferramentas ficam em um servidor e o agente as usa por ele
-- [x] Avaliar uma vaga por print (imagem), com aviso quando o print vem cortado
-- [x] Tela própria de conversa (HTML) ligada ao servidor do ADK
-- [ ] Refinar a busca no currículo: procurar por requisito da vaga, e não pela descrição inteira (ao final do projeto)
-- [ ] Busca por significado (RAG) nas vagas salvas
-- [ ] Testes automatizados com `pytest`
+- [x] Nota de compatibilidade calculada em código
+- [x] Banco de dados com vagas novas e já vistas
+- [x] Busca por significado no currículo (RAG)
+- [x] Servidor MCP
+- [x] Avaliar uma vaga por print
+- [x] Testes automatizados com pytest
+- [x] Benchmark: nota da regra x minhas notas x nota do Gemini
+- [x] API em FastAPI e servidor único com a tela
+- [x] Conversas antigas na tela
+- [ ] Híbrido: o LLM lê o texto da vaga para marcar cortes e avisos que a regra não vê
+- [ ] Busca no currículo por requisito da vaga, e não pela descrição inteira
+- [ ] Busca por significado nas vagas salvas
 
 ## 👤 Autor
 

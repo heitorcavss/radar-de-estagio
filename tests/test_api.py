@@ -30,6 +30,19 @@ def cliente(monkeypatch):
     return TestClient(app)
 
 
+def test_a_raiz_entrega_a_tela(cliente):
+    resposta = cliente.get("/")
+    assert resposta.status_code == 200
+    assert "text/html" in resposta.headers["content-type"]
+
+
+def test_rotas_do_agente_estao_no_mesmo_servidor(cliente):
+    # /list-apps é do ADK e não chama o Gemini: se o agente foi montado, ele aparece aqui
+    resposta = cliente.get("/list-apps")
+    assert resposta.status_code == 200
+    assert "radar_estagio" in resposta.json()
+
+
 def test_saude(cliente):
     resposta = cliente.get("/saude")
     assert resposta.status_code == 200

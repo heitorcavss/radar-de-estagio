@@ -334,8 +334,9 @@
   </main>
 
   <script>
-    // Endereço do servidor do ADK (o `adk api_server`) e os nomes que ele espera.
-    const SERVIDOR = "http://localhost:8000";
+    // Endereço do servidor do radar e os nomes que o ADK espera. Aberta pelo servidor (http://localhost:8000),
+    // a tela usa o próprio endereço; aberta direto do arquivo, procura o servidor na porta 8000.
+    const SERVIDOR = location.protocol === "file:" ? "http://localhost:8000" : location.origin;
     const APP = "radar_estagio";   // o nome da pasta do agente
     const USUARIO = "usuario";
 
@@ -451,8 +452,8 @@
       } catch {
         idDaSessao = null;
         status.className = "status fora";
-        status.textContent = "servidor do ADK desligado";
-        mostrar("Não consegui falar com o servidor do ADK em " + SERVIDOR + ". Ele está rodando?", "erro");
+        status.textContent = "servidor do radar desligado";
+        mostrar("Não consegui falar com o servidor do radar em " + SERVIDOR + ". Ele está rodando?", "erro");
       }
     }
 

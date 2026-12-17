@@ -1,18 +1,19 @@
 """API do radar (FastAPI): a parte em regra, sem LLM.
 
 As rotas chamam direto as mesmas funções que o agente usa pelo servidor MCP (tools.py, nota.py, banco.py): nada de regra
-duplicada, e nenhuma rota chama o Gemini nem a SerpApi. O que precisa de leitura de texto ou de busca continua no chat.
+duplicada, e nenhuma rota chama a SerpApi. O Gemini só entra se você pedir as evidências do currículo na análise
+(evidencias=true). O que precisa de leitura de texto ou de busca continua no chat.
 
 Rodar (da raiz do projeto): uvicorn radar_estagio.api:app --reload
 Documentação das rotas, para testar clicando: http://localhost:8000/docs
 """
 from datetime import datetime
-from typing import Literal
+from typing import Annotated, Literal
 
 from fastapi import APIRouter, FastAPI, HTTPException, Query
-from pydantic import BaseModel
+from pydantic import BaseModel, StringConstraints
 
-from .tools import listar_vagas_salvas
+from .tools import _compatibilidade_do_texto, analisar_vaga, carregar_perfil, listar_vagas_salvas
 
 Area = Literal["backend", "frontend", "mobile", "ia", "dados", "cloud_devops", "ciberseguranca", "suporte_hardware"]
 Modalidade = Literal["remoto", "híbrido", "presencial"]
@@ -45,6 +46,24 @@ class ListaDeVagas(BaseModel):
     vagas: list[VagaSalva]
 
 
+TextoObrigatorio = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1)]  # vazio ou só espaços: 422
+
+
+class VagaParaAnalisar(BaseModel):
+    titulo: TextoObrigatorio
+    descricao: TextoObrigatorio
+
+
+class Evidencia(BaseModel):
+    texto: str
+    similaridade: float
+
+
+class Analise(BaseModel):
+    compatibilidade: Compatibilidade
+    evidencias: list[Evidencia] | None = None  # só com ?evidencias=true, e só se a busca no currículo funcionou
+
+
 rotas = APIRouter()
 
 
@@ -65,5 +84,23 @@ def vagas_salvas(area: Area | None = None, modalidade: Modalidade | None = None,
     return resultado
 
 
-app = FastAPI(title="Radar de Estágio", description="A parte em regra do radar: vagas salvas e nota, sem LLM.")
+@rotas.post("/vagas/analisar", response_model=Analise)
+def analisar(vaga: VagaParaAnalisar, evidencias: bool = False) -> dict:
+    """Nota de uma vaga colada (título e descrição): o que você já tem, o que está em estudo, as lacunas e os avisos.
+    Não salva nada. Sem `evidencias`, é só regra e não chama o Gemini. Com `evidencias=true`, traz também os trechos
+    do currículo mais parecidos com a vaga (RAG), o que gasta 1 chamada de embedding do Gemini."""
+    if evidencias:
+        resultado = analisar_vaga(vaga.titulo, vaga.descricao)  # a mesma tool do agente: nota + RAG
+        if resultado["status"] != "success":
+            raise HTTPException(status_code=503, detail=resultado["error_message"])
+        return resultado
+
+    perfil = carregar_perfil()
+    if perfil["status"] != "success":
+        raise HTTPException(status_code=503, detail=perfil["error_message"])
+    return {"compatibilidade": _compatibilidade_do_texto(vaga.titulo, vaga.descricao, perfil["perfil"])}
+
+
+app = FastAPI(title="Radar de Estágio",
+              description="A parte em regra do radar: vagas salvas e nota, sem LLM (as evidências do currículo são opcionais).")
 app.include_router(rotas)

@@ -358,6 +358,17 @@ def _detectar_local(titulo: str, descricao: str) -> tuple[str | None, str | None
     return cidade, modalidade
 
 
+def _compatibilidade_do_texto(titulo: str, descricao: str, perfil: dict) -> dict:
+    """A parte em regra da analisar_vaga: monta a vaga a partir do texto e calcula a nota (sem Gemini).
+    Também usada pela rota POST /vagas/analisar da API."""
+    from .nota import calcular_nota  # aqui dentro: o nota.py importa helpers deste arquivo (evita import circular)
+
+    cidade, modalidade = _detectar_local(titulo, descricao)
+    vaga = {"titulo": titulo, "descricao": descricao, "area": _detectar_area(titulo),
+            "linguagens": _detectar_linguagens(titulo + " " + descricao), "cidade": cidade, "modalidade": modalidade}
+    return calcular_nota(vaga, perfil)
+
+
 def analisar_vaga(titulo: str, descricao: str) -> dict:
     """
     Analisa UMA vaga que o usuário colou na conversa e diz o quanto ela combina com o
@@ -381,7 +392,6 @@ def analisar_vaga(titulo: str, descricao: str) -> dict:
     from google.genai.errors import APIError
 
     from .curriculo_rag import buscar_evidencias, indexar_perfil  # aqui dentro: importar o chromadb demora
-    from .nota import calcular_nota  # aqui dentro: o nota.py importa helpers deste arquivo (evita import circular)
 
     if not titulo.strip() or not descricao.strip():
         return {"status": "error", "error_message": "Preciso do título e da descrição da vaga."}
@@ -390,10 +400,7 @@ def analisar_vaga(titulo: str, descricao: str) -> dict:
     if perfil["status"] != "success":
         return perfil
 
-    cidade, modalidade = _detectar_local(titulo, descricao)
-    vaga = {"titulo": titulo, "descricao": descricao, "area": _detectar_area(titulo),
-            "linguagens": _detectar_linguagens(titulo + " " + descricao), "cidade": cidade, "modalidade": modalidade}
-    resultado = {"status": "success", "compatibilidade": calcular_nota(vaga, perfil["perfil"])}
+    resultado = {"status": "success", "compatibilidade": _compatibilidade_do_texto(titulo, descricao, perfil["perfil"])}
 
     # se o gem ou o índice falharem, a nota sai do mesmo jeito
     try:

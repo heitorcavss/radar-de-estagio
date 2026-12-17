@@ -5,7 +5,7 @@ from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import sessionmaker
 from sqlalchemy.pool import StaticPool
 
-from radar_estagio import banco
+from radar_estagio import api, banco
 from radar_estagio.api import app
 
 
@@ -76,3 +76,65 @@ def test_falha_no_banco_da_503(cliente, monkeypatch):
     resposta = cliente.get("/vagas")
     assert resposta.status_code == 503
     assert resposta.json()["detail"] == "Falha ao acessar o banco de vagas salvas."
+
+
+# POST /vagas/analisar: perfil falso (o mesmo jeito do test_nota.py), para a nota não mudar quando o currículo mudar.
+PERFIL = {
+    "formacao": {"periodo_atual": 4, "conclusao_prevista": "2029-06"},
+    "habilidades": {"linguagens": ["Python", "SQL"], "ferramentas": ["Git"]},
+    "habilidades_parciais": ["Django"],
+    "projetos": [{"tecnologias": ["FastAPI"]}],
+}
+
+
+@pytest.fixture
+def perfil_falso(monkeypatch):
+    monkeypatch.setattr(api, "carregar_perfil", lambda: {"status": "success", "perfil": PERFIL})
+
+
+def test_analisa_vaga_colada(cliente, perfil_falso):
+    vaga = {"titulo": "Estágio em IA", "descricao": "Requisitos: Python, FastAPI e Docker."}
+    resposta = cliente.post("/vagas/analisar", json=vaga)
+    assert resposta.status_code == 200
+    compatibilidade = resposta.json()["compatibilidade"]
+    assert compatibilidade["lacunas"] == ["docker"]
+    assert "fastapi" in compatibilidade["voce_ja_tem"]
+    assert 0 < compatibilidade["nota"] < 100
+
+
+def test_analise_sem_evidencias_nao_chama_o_rag(cliente, perfil_falso, monkeypatch):
+    # a analisar_vaga é a que chama o RAG (Gemini); sem evidencias=true ela não pode ser usada
+    def nao_pode(*args, **kwargs):
+        raise AssertionError("chamou o RAG sem pedir evidências")
+
+    monkeypatch.setattr(api, "analisar_vaga", nao_pode)
+    resposta = cliente.post("/vagas/analisar", json={"titulo": "Estágio em IA", "descricao": "Python."})
+    assert resposta.status_code == 200
+    assert resposta.json()["evidencias"] is None
+
+
+def test_analise_com_evidencias_traz_os_trechos_do_curriculo(cliente, monkeypatch):
+    falso = {"status": "success", "compatibilidade": {"nota": 80, "voce_ja_tem": ["Python"], "em_estudo": [],
+                                                       "lacunas": [], "atencao": [], "sem_requisitos_claros": False},
+             "evidencias": [{"texto": "Projeto Radar de Estágio...", "similaridade": 0.74}]}
+    monkeypatch.setattr(api, "analisar_vaga", lambda titulo, descricao: falso)
+    resposta = cliente.post("/vagas/analisar", params={"evidencias": True},
+                            json={"titulo": "Estágio em IA", "descricao": "Python."})
+    assert resposta.status_code == 200
+    assert resposta.json()["evidencias"] == [{"texto": "Projeto Radar de Estágio...", "similaridade": 0.74}]
+
+
+@pytest.mark.parametrize("vaga", [
+    {"titulo": "", "descricao": "Python."},
+    {"titulo": "   ", "descricao": "Python."},
+    {"titulo": "Estágio em IA"},
+    {"descricao": "Python."},
+])
+def test_vaga_sem_titulo_ou_descricao_da_422(cliente, perfil_falso, vaga):
+    assert cliente.post("/vagas/analisar", json=vaga).status_code == 422
+
+
+def test_perfil_ilegivel_da_503(cliente, monkeypatch):
+    monkeypatch.setattr(api, "carregar_perfil", lambda: {"status": "error", "error_message": "perfil.json não encontrado."})
+    resposta = cliente.post("/vagas/analisar", json={"titulo": "Estágio em IA", "descricao": "Python."})
+    assert resposta.status_code == 503
